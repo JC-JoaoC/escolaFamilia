@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda Cultural – Escola da Família</title>
+<meta name="description" content="Oficinas culturais gratuitas de fim de semana do Programa Escola da Família: música, dança, teatro, artes, artesanato e leitura.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23ffe14d'/%3E%3Crect x='3' y='3' width='10' height='2' fill='%231d2b64'/%3E%3Crect x='3' y='7' width='10' height='2' fill='%231d2b64'/%3E%3Crect x='3' y='11' width='6' height='2' fill='%231d2b64'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --papel:#ffffff;
+    --caneta:#1d2b64;          /* azul de caneta: texto */
+    --caneta-suave:#4a5687;    /* texto secundário (contraste AA) */
+    --pauta:#c9d8f0;           /* linhas de caderno */
+    --margem:#d33a3a;          /* linha vermelha da margem */
+    --marca:#ffe14d;           /* marca-texto: o que está selecionado */
+    --zap:#157347;
+    --fonte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --placa:"Bahnschrift","DIN Alternate","DIN 2014","Roboto Condensed","Arial Narrow",var(--fonte);
+    --col-hora:5.5rem;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel);color:var(--caneta);font-family:var(--fonte);font-size:1.125rem;line-height:1.55}
+  h1,h2,h3{margin:0;line-height:1.2}
+  p{margin:0}
+  a{color:var(--caneta);text-underline-offset:.18em}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:3px solid var(--caneta);outline-offset:3px}
+  .wrap{max-width:60rem;margin-inline:auto;padding-inline:1.25rem}
+  .pular{position:absolute;left:-999px;top:0;background:var(--marca);padding:.75rem 1rem;z-index:10}
+  .pular:focus{left:1rem}
+
+  /* faixa de demonstração */
+  .demo{background:var(--marca);font-size:.95rem;padding:.6rem 0}
+  .demo strong{font-weight:700}
+
+  /* topo */
+  .topo{padding-top:2rem}
+  .programa{font-weight:600;color:var(--caneta-suave);font-size:1rem}
+  .topo h1{font-size:clamp(1.85rem,5.2vw,2.75rem);font-weight:800;letter-spacing:-.015em;max-width:20ch;margin-top:.35rem}
+  .sub{margin-top:.6rem;color:var(--caneta-suave);max-width:52ch}
+
+  /* sábado e domingo: o elemento principal */
+  .dias{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.75rem}
+  .dia{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left;background:var(--papel);
+       border:2px solid var(--pauta);border-radius:4px;padding:.9rem 1rem 1rem;cursor:pointer;min-height:7.5rem}
+  .dia:hover{border-color:var(--caneta-suave)}
+  .dia[aria-pressed="true"]{border-color:var(--caneta)}
+  .dia-nome{font-family:var(--placa);font-weight:700;font-size:clamp(2.1rem,9vw,3.9rem);line-height:1;letter-spacing:-.01em;
+            padding:0 .1em;margin-left:-.1em;
+            background-image:linear-gradient(transparent 56%,var(--marca) 56%,var(--marca) 94%,transparent 94%);
+            background-repeat:no-repeat;background-size:0% 100%;transition:background-size .45s cubic-bezier(.2,.7,.3,1)}
+  .dia[aria-pressed="true"] .dia-nome{background-size:100% 100%}
+  .dia-data{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .45rem;font-weight:600;margin-top:.35rem}
+  .dia-qtd{color:var(--caneta-suave);font-size:1rem}
+  .selo{display:inline-block;font-size:.85rem;font-weight:700;color:#fff;background:var(--margem);border-radius:3px;padding:.05rem .45rem}
+
+  /* tipos de oficina */
+  .tipos{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 .75rem;padding:0;border:0}
+  .tipos legend{font-weight:600;margin-bottom:.5rem;padding:0}
+  .chip{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.45rem .95rem;border:1.5px solid var(--pauta);
+        border-radius:999px;background:var(--papel);cursor:pointer;font-size:1rem}
+  .chip:hover{border-color:var(--caneta-suave)}
+  .chip[aria-pressed="true"]{background:var(--marca);border-color:var(--caneta);font-weight:600}
+  .chip .qtd{color:var(--caneta-suave);font-size:.9rem;font-variant-numeric:tabular-nums}
+  .cor{width:.8rem;height:.8rem;border-radius:2px;flex:none;background:var(--c)}
+  .contagem{color:var(--caneta-suave);font-size:1rem;margin-bottom:.75rem}
+
+  /* grade de horários: caderno com margem vermelha */
+  .grade{list-style:none;margin:0;padding:0;border-top:1px solid var(--pauta)}
+  .linha{display:grid;grid-template-columns:var(--col-hora) 1fr;border-bottom:1px solid var(--pauta)}
+  .hora{font-family:var(--placa);font-variant-numeric:tabular-nums;text-align:right;padding:1.05rem .8rem 1rem 0;border-right:2px solid var(--margem)}
+  .hora .ini{display:block;font-size:1.45rem;font-weight:700;line-height:1.1}
+  .hora .fim{display:block;font-size:.95rem;color:var(--caneta-suave);margin-top:.2rem;white-space:nowrap}
+  .conteudo{padding:1rem 0 1.15rem 1rem;min-width:0}
+  .conteudo h3{font-size:1.3rem;font-weight:700}
+  .tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.95rem;font-weight:600;margin-top:.3rem}
+  .onde{color:var(--caneta-suave);font-size:1rem}
+  .desc{margin:.5rem 0 .8rem;max-width:60ch}
+  .agora{display:inline-block;background:var(--marca);font-size:.9rem;font-weight:700;padding:.05rem .45rem;border-radius:3px;margin-bottom:.35rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.65rem 1.15rem;border-radius:6px;
+       font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer}
+  .btn-zap{background:var(--zap);color:#fff}
+  .btn-zap:hover{background:#0f5c38}
+  .btn-linha{background:var(--papel);border-color:var(--caneta);color:var(--caneta)}
+  .btn-linha:hover{background:var(--marca)}
+  .aviso-zap{font-size:.95rem;color:var(--caneta-suave);margin-top:1rem}
+  .vazio{padding:1.5rem 0;border-bottom:1px solid var(--pauta)}
+  .vazio p{margin-bottom:.9rem}
+  .vazio .acoes{display:flex;flex-wrap:wrap;gap:.6rem}
+
+  /* eventos */
+  section{margin-top:3.25rem}
+  section > h2{font-size:1.65rem;font-weight:800;margin-bottom:.4rem}
+  .intro{color:var(--caneta-suave);margin-bottom:1rem;max-width:56ch}
+  .data-bloco{text-align:right;padding:1rem .8rem 1rem 0;border-right:2px solid var(--margem);font-family:var(--placa)}
+  .data-bloco .num{display:block;font-size:2.3rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  .data-bloco .mes,.data-bloco .sem{display:block;font-size:.95rem}
+  .data-bloco .sem{color:var(--caneta-suave)}
+  .quando{font-weight:600;font-size:1rem;margin-top:.25rem}
+  .passados{margin-top:1rem}
+  .passados summary{cursor:pointer;font-weight:600;padding:.5rem 0;min-height:2.75rem}
+  .passados .linha{color:var(--caneta-suave)}
+
+  /* sobre e como chegar */
+  .info{border-top:2px solid var(--caneta);padding-top:2rem;display:grid;gap:2.25rem}
+  @media (min-width:720px){.info{grid-template-columns:1fr 1fr;gap:3rem}}
+  .info h2{font-size:1.35rem;font-weight:800;margin-bottom:.6rem}
+  .info p{margin-bottom:.75rem;max-width:52ch}
+  .info .btn{margin-top:.25rem}
+
+  footer{margin-top:3.5rem;padding-block:1.5rem 2.5rem;color:var(--caneta-suave);font-size:.95rem;
+         background:linear-gradient(var(--pauta),var(--pauta)) top center / calc(100% - 2.5rem) 1px no-repeat}
+  footer p{margin-bottom:.4rem}
+
+  @media (max-width:480px){
+    :root{--col-hora:4.9rem}
+    .hora .ini{font-size:1.2rem}
+    .hora .fim{font-size:.85rem}
+    .dia{padding:.75rem .8rem .85rem;min-height:6.75rem}
+    .conteudo{padding-left:.85rem}
+  }
+  @media (prefers-reduced-motion:reduce){.dia-nome{transition:none}}
+</style>
+</head>
+<body>
+<a class="pular" href="#programacao">Pular para a programação</a>
+
+<div class="demo" id="demo" hidden>
+  <div class="wrap"><strong>Demonstração:</strong> oficinas, horários e eventos são exemplos. Troque pelos dados reais da escola antes de divulgar.</div>
+</div>
+
+<header class="topo wrap">
+  <p class="programa" id="programa">Programa Escola da Família</p>
+  <h1>Oficinas culturais deste fim de semana</h1>
+  <p class="sub" id="sub"></p>
+  <div class="dias" id="dias" role="group" aria-label="Escolha o dia"></div>
+</header>
+
+<main class="wrap" id="programacao">
+  <fieldset class="tipos" id="tipos">
+    <legend>Tipo de oficina</legend>
+  </fieldset>
+  <p class="contagem" id="contagem" aria-live="polite"></p>
+  <div id="grade"></div>
+  <noscript><p>Ative o JavaScript do navegador para ver a programação.</p></noscript>
+  <p class="aviso-zap">O botão <strong>Quero participar</strong> abre o WhatsApp da escola com a mensagem pronta.</p>
+
+  <section aria-labelledby="t-eventos">
+    <h2 id="t-eventos">Eventos especiais</h2>
+    <p class="intro">Apresentações e encontros abertos a toda a comunidade.</p>
+    <div id="eventos"></div>
+  </section>
+
+  <section class="info" aria-label="Sobre o programa e como chegar">
+    <div>
+      <h2>Sobre o programa</h2>
+      <p>O Programa Escola da Família, da Secretaria da Educação do Estado de São Paulo, abre escolas estaduais aos fins de semana desde 2003, com atividades gratuitas para toda a comunidade.</p>
+      <p>Esta agenda mostra as oficinas culturais da nossa escola. Não é preciso ser aluno para participar.</p>
+    </div>
+    <div>
+      <h2>Como chegar</h2>
+      <p id="endereco"></p>
+      <p id="horario"></p>
+      <p><a id="mapa" href="#" target="_blank" rel="noopener">Abrir o endereço no mapa</a></p>
+      <a class="btn btn-zap" id="zap-geral" href="#" target="_blank" rel="noopener">Falar com a escola</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p id="atualizado"></p>
+  <p>Este site não coleta dados de quem visita e não publica fotos de alunos.</p>
+  <p id="credito"></p>
+</footer>
+
+<script>
+/* =========================================================================
+   DADOS DA ESCOLA — para atualizar o site, edite só esta parte.
+   ========================================================================= */
+const CONFIG = {
+  demo: true,                       // mude para false quando os dados forem reais
+  escola: "E.E. [Nome da Escola]",
+  endereco: "[Rua, número], [Bairro], Guarulhos/SP",
+  horario: "Sábados e domingos, das 9h às 17h",
+  whatsapp: "",                     // DDI + DDD + número, só dígitos. Ex.: 5511900000000
+  atualizadoEm: "2026-12-12",       // data da última atualização (ano-mês-dia)
+  // Fins de semana sem oficinas. Ex.: { data: "2026-12-26", motivo: "Recesso de fim de ano" }
+  datasSemOficina: []
+};
+
+// Cores de cartolina para cada tipo de oficina.
+const TIPOS = {
+  musica:     { nome: "Música",           cor: "#2f6fde" },
+  danca:      { nome: "Dança e capoeira", cor: "#e0457b" },
+  teatro:     { nome: "Teatro",           cor: "#f07c1e" },
+  artes:      { nome: "Artes visuais",    cor: "#2e9e5b" },
+  artesanato: { nome: "Artesanato",       cor: "#d9a400" },
+  leitura:    { nome: "Leitura",          cor: "#8a5cd1" }
+};
+
+// Oficinas semanais. dia: "sabado" ou "domingo". Horas no formato "09:00".
+const OFICINAS = [
+  { nome: "Violão para iniciantes", tipo: "musica", dia: "sabado", inicio: "09:00", fim: "10:30",
+    local: "Sala 3", idade: "A partir de 10 anos",
+    descricao: "Primeiros acordes e músicas populares brasileiras. Se tiver violão, traga o seu." },
+  { nome: "Dança urbana", tipo: "danca", dia: "sabado", inicio: "10:30", fim: "12:00",
+    local: "Pátio coberto", idade: "A partir de 12 anos",
+    descricao: "Passos de hip-hop e breaking, com montagem de coreografia para o sarau de fim de ano." },
+  { nome: "Teatro: jogos e improviso", tipo: "teatro", dia: "sabado", inicio: "14:00", fim: "15:30",
+    local: "Sala de leitura", idade: "A partir de 10 anos",
+    descricao: "Exercícios de voz, corpo e improviso em grupo. Não precisa ter experiência." },
+  { nome: "Crochê e bordado", tipo: "artesanato", dia: "sabado", inicio: "14:00", fim: "16:00",
+    local: "Sala 5", idade: "Jovens e adultos",
+    descricao: "Pontos básicos de crochê e bordado. Traga agulha e linha, se tiver." },
+  { nome: "Capoeira", tipo: "danca", dia: "domingo", inicio: "09:00", fim: "10:30",
+    local: "Quadra", idade: "Todas as idades",
+    descricao: "Ginga, roda e música da capoeira, com os instrumentos tocados pela própria turma." },
+  { nome: "Coral comunitário", tipo: "musica", dia: "domingo", inicio: "10:30", fim: "12:00",
+    local: "Sala 3", idade: "A partir de 8 anos",
+    descricao: "Aquecimento vocal e ensaio do repertório da Cantata de Natal." },
+  { nome: "Desenho e pintura", tipo: "artes", dia: "domingo", inicio: "14:00", fim: "15:30",
+    local: "Sala 2", idade: "A partir de 7 anos",
+    descricao: "Desenho, pintura com guache e criação de painéis para o mural da escola." },
+  { nome: "Contação de histórias", tipo: "leitura", dia: "domingo", inicio: "15:30", fim: "16:30",
+    local: "Sala de leitura", idade: "Crianças com um responsável",
+    descricao: "Contos brasileiros e africanos lidos em roda, com empréstimo de livros." }
+];
+
+// Eventos com data marcada (ano-mês-dia). Os que já passaram vão para "Já aconteceu".
+const EVENTOS = [
+  { data: "2026-12-06", inicio: "14:00", nome: "Mostra de artesanato", tipo: "artesanato",
+    descricao: "Exposição das peças feitas na oficina de crochê e bordado." },
+  { data: "2026-12-13", inicio: "10:00", nome: "Roda de capoeira aberta", tipo: "danca",
+    descricao: "Roda na quadra com grupos convidados de outros bairros. Venha assistir ou entrar na roda." },
+  { data: "2026-12-19", inicio: "15:00", nome: "Sarau de fim de ano", tipo: "leitura",
+    descricao: "Poesia, música e cenas curtas das turmas das oficinas, com microfone aberto para a comunidade." },
+  { data: "2026-12-20", inicio: "11:00", nome: "Cantata de Natal", tipo: "musica",
+    descricao: "Apresentação do coral comunitário no pátio da escola." }
+];
+
+/* =========================================================================
+   LÓGICA — não precisa mexer abaixo daqui.
+   Para testar outra data: abra o site com ?agora=2026-12-19T10:00 no endereço.
+   ========================================================================= */
+const NOME_DIA = { sabado: "Sábado", domingo: "Domingo" };
+const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const MESES_CURTOS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const SEMANA = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+
+const agora = lerAgora();
+const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+const fds = fimDeSemana(hoje);
+const estado = { dia: hoje.getDay() === 0 ? "domingo" : "sabado", tipo: "todas" };
+
+function lerAgora() {
+  const p = new URLSearchParams(location.search).get("agora");
+  const m = p && p.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/);
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 8), +(m[5] || 0)) : new Date();
+}
+function somarDias(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function fimDeSemana(d) {
+  const s = d.getDay(); // 0 = domingo, 6 = sábado
+  if (s === 6) return { sabado: d, domingo: somarDias(d, 1) };
+  if (s === 0) return { sabado: somarDias(d, -1), domingo: d };
+  return { sabado: somarDias(d, 6 - s), domingo: somarDias(d, 7 - s) };
+}
+function iso(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function deIso(s) { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); }
+function diferencaDias(d) { return Math.round((d - hoje) / 86400000); }
+function relativo(d) { return { "-1": "Ontem", "0": "Hoje", "1": "Amanhã" }[diferencaDias(d)] || ""; }
+function minutos(h) { const [a, b] = h.split(":").map(Number); return a * 60 + b; }
+function hora(h) { const [a, b] = h.split(":"); return `${Number(a)}h${b === "00" ? "" : b}`; }
+function dataLonga(d) { return `${d.getDate()} de ${MESES[d.getMonth()]}`; }
+function plural(n, um, varios) { return `${n} ${n === 1 ? um : varios}`; }
+
+function linkZap(msg) {
+  const num = String(CONFIG.whatsapp || "").replace(/\D/g, "");
+  return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+}
+function semOficina(dia) { return CONFIG.datasSemOficina.find(x => x.data === iso(fds[dia])); }
+function oficinasDo(dia) {
+  if (semOficina(dia)) return [];
+  return OFICINAS.filter(o => o.dia === dia).sort((a, b) => minutos(a.inicio) - minutos(b.inicio));
+}
+function acontecendoAgora(o) {
+  if (iso(fds[estado.dia]) !== iso(hoje)) return false;
+  const m = agora.getHours() * 60 + agora.getMinutes();
+  return minutos(o.inicio) <= m && m < minutos(o.fim);
+}
+
+function el(tag, attrs = {}, ...filhos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") n.textContent = v;
+    else if (k === "style") n.style.cssText = v;
+    else n.setAttribute(k, v);
+  }
+  filhos.forEach(f => f != null && f !== false && n.append(f));
+  return n;
+}
+function marcaTipo(tipo) {
+  const t = TIPOS[tipo];
+  return el("span", { class: "tag" }, el("span", { class: "cor", style: `--c:${t.cor}`, "aria-hidden": "true" }), t.nome);
+}
+
+/* ---------- Sábado e domingo ---------- */
+const botoesDia = {};
+function montarDias() {
+  const box = document.getElementById("dias");
+  for (const dia of ["sabado", "domingo"]) {
+    const b = el("button", { type: "button", class: "dia" });
+    b.addEventListener("click", () => { estado.dia = dia; atualizar(); });
+    botoesDia[dia] = b;
+    box.append(b);
+  }
+}
+function atualizarDias() {
+  for (const dia of ["sabado", "domingo"]) {
+    const d = fds[dia], bloqueio = semOficina(dia), rel = relativo(d);
+    const b = botoesDia[dia];
+    b.setAttribute("aria-pressed", String(estado.dia === dia));
+    b.replaceChildren(
+      el("span", { class: "dia-nome", text: NOME_DIA[dia] }),
+      el("span", { class: "dia-data" }, dataLonga(d), rel ? el("span", { class: "selo", text: rel }) : null),
+      el("span", { class: "dia-qtd", text: bloqueio ? "Sem oficinas" : plural(oficinasDo(dia).length, "oficina", "oficinas") })
+    );
+  }
+}
+
+/* ---------- Tipos de oficina ---------- */
+const botoesTipo = {};
+function montarTipos() {
+  const box = document.getElementById("tipos");
+  const opcoes = [["todas", "Todas", null], ...Object.entries(TIPOS).map(([k, t]) => [k, t.nome, t.cor])];
+  for (const [chave, nome, cor] of opcoes) {
+    const b = el("button", { type: "button", class: "chip" },
+      cor ? el("span", { class: "cor", style: `--c:${cor}`, "aria-hidden": "true" }) : null,
+      el("span", { text: nome }),
+      el("span", { class: "qtd" }));
+    b.addEventListener("click", () => { estado.tipo = chave; atualizar(); });
+    botoesTipo[chave] = b;
+    box.append(b);
+  }
+}
+function atualizarTipos() {
+  const lista = oficinasDo(estado.dia);
+  for (const [chave, b] of Object.entries(botoesTipo)) {
+    const n = chave === "todas" ? lista.length : lista.filter(o => o.tipo === chave).length;
+    b.setAttribute("aria-pressed", String(estado.tipo === chave));
+    b.querySelector(".qtd").textContent = n;
+  }
+}
+
+/* ---------- Grade de horários ---------- */
+function atualizarGrade() {
+  const grade = document.getElementById("grade");
+  const d = fds[estado.dia], nomeDia = NOME_DIA[estado.dia].toLowerCase();
+  const doDia = oficinasDo(estado.dia);
+  const lista = estado.tipo === "todas" ? doDia : doDia.filter(o => o.tipo === estado.tipo);
+  const contagem = document.getElementById("contagem");
+  grade.replaceChildren();
+
+  const bloqueio = semOficina(estado.dia);
+  if (bloqueio) {
+    contagem.textContent = `Sem oficinas no ${nomeDia}, ${dataLonga(d)}.`;
+    grade.append(el("div", { class: "vazio" }, el("p", { text: `${bloqueio.motivo || "Não haverá oficinas neste dia"}.` })));
+    return;
+  }
+  contagem.textContent = `${plural(lista.length, "oficina", "oficinas")} no ${nomeDia}, ${dataLonga(d)}`;
+
+  if (lista.length === 0) {
+    const outro = estado.dia === "sabado" ? "domingo" : "sabado";
+    const temNoOutro = oficinasDo(outro).some(o => o.tipo === estado.tipo);
+    const acoes = el("div", { class: "acoes" });
+    if (temNoOutro) {
+      const b = el("button", { type: "button", class: "btn btn-linha", text: `Ver ${TIPOS[estado.tipo].nome.toLowerCase()} no ${NOME_DIA[outro].toLowerCase()}` });
+      b.addEventListener("click", () => { estado.dia = outro; atualizar(); });
+      acoes.append(b);
+    }
+    const todas = el("button", { type: "button", class: "btn btn-linha", text: `Ver todas as oficinas de ${nomeDia}` });
+    todas.addEventListener("click", () => { estado.tipo = "todas"; atualizar(); });
+    acoes.append(todas);
+    grade.append(el("div", { class: "vazio" },
+      el("p", { text: `Não há oficina de ${TIPOS[estado.tipo].nome.toLowerCase()} no ${nomeDia}.` }), acoes));
+    return;
+  }
+
+  const ul = el("ul", { class: "grade" });
+  for (const o of lista) {
+    const msg = `Olá! Vi na Agenda Cultural da ${CONFIG.escola} e quero participar da oficina "${o.nome}" (${nomeDia}, ${hora(o.inicio)}). Como faço?`;
+    ul.append(el("li", { class: "linha" },
+      el("div", { class: "hora" },
+        el("span", { class: "ini", text: hora(o.inicio) }),
+        el("span", { class: "fim", text: `até ${hora(o.fim)}` })),
+      el("div", { class: "conteudo" },
+        acontecendoAgora(o) ? el("span", { class: "agora", text: "Acontecendo agora" }) : null,
+        el("h3", { text: o.nome }),
+        marcaTipo(o.tipo),
+        el("p", { class: "onde", text: `${o.local}. ${o.idade}.` }),
+        el("p", { class: "desc", text: o.descricao }),
+        el("a", { class: "btn btn-zap", href: linkZap(msg), target: "_blank", rel: "noopener",
+                  "aria-label": `Quero participar: ${o.nome}`, text: "Quero participar" }))
+    ));
+  }
+  grade.append(ul);
+}
+
+/* ---------- Eventos ---------- */
+function linhaEvento(ev) {
+  const d = deIso(ev.data), rel = relativo(d);
+  const quando = `${rel ? rel + ", " : ""}${SEMANA[d.getDay()]} às ${hora(ev.inicio)}`;
+  return el("li", { class: "linha" },
+    el("div", { class: "data-bloco" },
+      el("span", { class: "num", text: d.getDate() }),
+      el("span", { class: "mes", text: MESES_CURTOS[d.getMonth()] })),
+    el("div", { class: "conteudo" },
+      el("h3", { text: ev.nome }),
+      el("p", { class: "quando", text: quando.charAt(0).toUpperCase() + quando.slice(1) }),
+      marcaTipo(ev.tipo),
+      el("p", { class: "desc", text: ev.descricao })));
+}
+function montarEventos() {
+  const box = document.getElementById("eventos");
+  const hojeIso = iso(hoje);
+  const proximos = EVENTOS.filter(e => e.data >= hojeIso).sort((a, b) => a.data.localeCompare(b.data));
+  const passados = EVENTOS.filter(e => e.data < hojeIso).sort((a, b) => b.data.localeCompare(a.data));
+  if (proximos.length) box.append(el("ul", { class: "grade" }, ...proximos.map(linhaEvento)));
+  else box.append(el("p", { class: "vazio", text: "Nenhum evento marcado por enquanto. As oficinas de fim de semana continuam normalmente." }));
+  if (passados.length) {
+    box.append(el("details", { class: "passados" },
+      el("summary", { text: `Já aconteceu (${passados.length})` }),
+      el("ul", { class: "grade" }, ...passados.map(linhaEvento))));
+  }
+}
+
+/* ---------- Início ---------- */
+function atualizar() { atualizarDias(); atualizarTipos(); atualizarGrade(); }
+
+function iniciar() {
+  document.getElementById("demo").hidden = !CONFIG.demo;
+  document.getElementById("programa").textContent = `Programa Escola da Família na ${CONFIG.escola}`;
+  document.title = `Agenda Cultural – ${CONFIG.escola}`;
+  document.getElementById("sub").textContent = `Abertas à comunidade e gratuitas. ${CONFIG.horario}.`;
+  document.getElementById("endereco").textContent = CONFIG.endereco;
+  document.getElementById("horario").textContent = `${CONFIG.horario}.`;
+  document.getElementById("mapa").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.endereco)}`;
+  document.getElementById("zap-geral").href = linkZap(`Olá! Vim pela Agenda Cultural da ${CONFIG.escola} e tenho uma dúvida.`);
+  const at = deIso(CONFIG.atualizadoEm);
+  document.getElementById("atualizado").textContent = `Agenda atualizada em ${dataLonga(at)} de ${at.getFullYear()}.`;
+  document.getElementById("credito").textContent =
+    `Site feito em parceria com a escola, como projeto de extensão do curso de Engenharia de Software, ${agora.getFullYear()}.`;
+  montarDias();
+  montarTipos();
+  montarEventos();
+  atualizar();
+}
+iniciar();
+</script>
+</body>
+</html>
