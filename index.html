@@ -11,7 +11,6 @@
 <meta name="site-kind" content="other">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f7f7f5'/%3E%3Ccircle cx='4' cy='4' r='1.6'/%3E%3Ccircle cx='8' cy='4' r='1.6'/%3E%3Ccircle cx='12' cy='4' r='1.6'/%3E%3Ccircle cx='4' cy='8' r='1.6'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23d0106f'/%3E%3Ccircle cx='12' cy='8' r='1.6'/%3E%3Ccircle cx='4' cy='12' r='1.6'/%3E%3Ccircle cx='8' cy='12' r='1.6'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3C/svg%3E">
 <style>
-  /* Figtree (OFL), a fonte do tema neutro do Astryx, servida da pasta fontes/: nada é carregado de fora. */
   @font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url("fontes/figtree-latin-400-normal.woff2") format("woff2");
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   @font-face{font-family:"Figtree";font-style:normal;font-weight:500;font-display:swap;src:url("fontes/figtree-latin-500-normal.woff2") format("woff2");
@@ -22,15 +21,15 @@
     unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
   :root{
-    --bg:#f7f7f5;            /* fundo: off-white */
-    --surface:#ebebe8;       /* um passo abaixo do fundo */
-    --ink:#000;              /* texto */
-    --muted:#4d4d4a;         /* texto secundário (7,9:1 no fundo) */
-    --rule:rgba(0,0,0,.14);  /* linhas finas */
+    --bg:#f7f7f5;
+    --surface:#ebebe8;
+    --ink:#000;
+    --muted:#4d4d4a;
+    --rule:rgba(0,0,0,.14);
     --rule-forte:rgba(0,0,0,.32);
-    --accent:#d0106f;        /* o único destaque: botão principal, foco, "agora" */
+    --accent:#d0106f;
     --accent-hover:#ad0c5c;
-    --accent-texto:#ad0c5c;   /* magenta para texto: 5,9:1 até no cinza */
+    --accent-texto:#ad0c5c;
     --inv-bg:#000;
     --inv-ink:#f7f7f5;
     --inv-muted:#a6a6a2;
@@ -56,7 +55,6 @@
   .muted{color:var(--muted)}
   .num{font-variant-numeric:tabular-nums}
 
-  /* links: o sublinhado se desenha no hover */
   .lk{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease}
   .lk:hover{background-size:100% 1px}
   .lk-fixo{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
@@ -66,7 +64,6 @@
   .seta:hover::after{transform:translateX(3px)}
   .seta:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 
-  /* botões: um par só */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.35rem;border:1px solid var(--ink);
        border-radius:0;background:transparent;color:var(--ink);font-weight:500;font-size:1rem;text-decoration:none;cursor:pointer;
        transition:transform .12s ease,background-color .2s ease,border-color .2s ease}
@@ -78,7 +75,6 @@
 
   .demo{background:var(--aviso);font-size:.9375rem;padding:10px 0}
 
-  /* ---------- cabeçalho ---------- */
   .nav{position:relative;z-index:20;border-bottom:1px solid var(--rule);background:var(--bg)}
   .nav-in{display:flex;align-items:center;gap:2rem;min-height:var(--nav-h)}
   .marca{display:flex;align-items:center;min-height:44px;gap:.7rem;margin-right:auto;color:var(--ink);text-decoration:none;font-weight:500;font-size:1.0625rem;letter-spacing:-.01em}
@@ -97,7 +93,6 @@
     .menu ul a.lk{display:block;font-size:1.75rem;letter-spacing:-.02em;padding:.6rem 0;border-bottom:1px solid var(--rule);background:none}
   }
 
-  /* ---------- topo ---------- */
   .hero{padding-block:0 72px}
   .hero-fotos{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:32px;margin-bottom:56px}
   .hero-fotos .foto{aspect-ratio:4/3}
@@ -126,7 +121,6 @@
     @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   }
 
-  /* ---------- seções ---------- */
   .secao{padding-block:var(--secao);border-top:1px solid var(--rule)}
   .cabeca{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin-bottom:48px}
   .cabeca h2{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.03em}
@@ -135,7 +129,6 @@
   .lk-botao{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font-size:1rem;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .lk-botao:hover{color:var(--accent)}
 
-  /* filtros */
   .ferramentas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:12px}
   .tipos{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
   .tipos legend{padding:0;margin-bottom:10px;font-size:.875rem;color:var(--muted)}
@@ -146,6 +139,10 @@
   .filtro .q{color:var(--muted);font-variant-numeric:tabular-nums}
   .filtro[aria-pressed="true"] .q{color:var(--inv-muted)}
   .cor{width:10px;height:10px;flex:none;background:var(--c)}
+  .filtro .ic{display:inline-flex;color:var(--c,currentColor)}
+  .filtro .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .filtro .ic .ch{fill:currentColor;stroke:none}
+  .filtro[aria-pressed="true"] .ic{color:currentColor}
   .busca{width:16rem}
   .busca label{display:block;font-size:.875rem;color:var(--muted);margin-bottom:10px}
   .busca .campo{position:relative;display:block}
@@ -155,7 +152,6 @@
   @media (max-width:640px){.busca{width:100%}}
   .contagem{color:var(--muted);font-size:.9375rem;margin:8px 0 40px}
 
-  /* grade: sábado e domingo lado a lado */
   .dias{display:grid;gap:56px}
   @media (min-width:900px){.dias{grid-template-columns:1fr 1fr;gap:24px}}
   .dia-cabeca{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
@@ -175,12 +171,10 @@
   .vazio button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:.2em;min-height:44px}
   .nota{color:var(--muted);font-size:.9375rem;margin-top:32px;max-width:60ch}
 
-  /* eventos */
   .eventos{display:grid}
   .eventos-grade{display:grid;gap:48px}
   @media (min-width:900px){.eventos-grade{grid-template-columns:2fr 1fr;gap:24px;align-items:start}}
 
-  /* ---------- fotos ---------- */
   .foto{margin:0;overflow:hidden;background:var(--surface)}
   .foto img{display:block;width:100%;height:100%;object-fit:cover}
   .foto-ev{aspect-ratio:4/5}
@@ -197,7 +191,6 @@
   .passados summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;width:max-content}
   .passados .ev{color:var(--muted)}
 
-  /* espaços */
   .espacos{display:grid;gap:40px 24px}
   @media (min-width:640px){.espacos{grid-template-columns:1fr 1fr}}
   @media (min-width:1024px){.espacos{grid-template-columns:repeat(3,1fr)}}
@@ -205,7 +198,6 @@
   .espaco li{display:grid;grid-template-columns:5.5rem 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:1rem}
   .espaco li .q{color:var(--muted);font-variant-numeric:tabular-nums}
 
-  /* sobre */
   .sobre{display:grid;gap:48px}
   @media (min-width:900px){.sobre{grid-template-columns:1fr 1fr;gap:24px}}
   .sobre h2{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.03em;max-width:16ch}
@@ -213,7 +205,6 @@
   .sobre p + p{margin-top:16px}
   .sobre h3{font-size:1.25rem;font-weight:500;letter-spacing:-.01em;margin-bottom:12px}
 
-  /* como chegar */
   .momento{font-size:clamp(2.25rem,6.4vw,5.75rem);line-height:1.02;letter-spacing:-.035em;max-width:18ch;margin:-8px 0 56px}
   .momento a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 96%/0 2px no-repeat;transition:background-size .35s ease}
   .momento a:hover{background-size:100% 2px}
@@ -229,7 +220,6 @@
   .contatos .rotulo{padding-top:2px}
   .visita .btn{margin-top:28px}
 
-  /* rodapé: a única faixa escura */
   .rodape{background:var(--inv-bg);color:var(--inv-ink);padding-block:80px}
   .rodape a{color:var(--inv-ink)}
   .rodape :focus-visible{outline-color:var(--inv-ink)}
@@ -241,7 +231,6 @@
   .rodape li{font-size:1rem;min-height:44px;display:flex;align-items:center}
   .rodape li a{display:inline-flex;align-items:center;min-height:44px}
 
-  /* barra do celular */
   .barra-cel{display:none}
   @media (max-width:899px){
     .barra-cel{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));
@@ -261,7 +250,6 @@
   @media (max-width:639px){.hero-fotos{grid-template-columns:1fr}.hero-fotos .foto + .foto{display:none}}
   @media (max-width:899px) and (prefers-reduced-motion:reduce){.barra-cel{transition:none}}
 
-  /* impressão: a programação inteira numa folha */
   .impressao{display:none}
   @media print{
     body > :not(.impressao){display:none !important}
@@ -426,26 +414,20 @@
 <div class="impressao" id="impressao"></div>
 
 <script>
-/* =========================================================================
-   DADOS DA ESCOLA — para atualizar o site, edite só esta parte.
-   Campo vazio ("") some do site sozinho.
-   ========================================================================= */
 const CONFIG = {
-  demo: true,                       // mude para false quando as oficinas forem as reais
-  escola: "E.E. Professor Flávio Xavier Arantes",   // vazio: o site fala só "a escola"
-  endereco: "Rua Miguel Fernandes Maldonado, 276, Jardim Santa Rita, Guarulhos/SP", // vazio: some o mapa
+  demo: true,
+  escola: "E.E. Professor Flávio Xavier Arantes",
+  endereco: "Rua Miguel Fernandes Maldonado, 276, Jardim Santa Rita, Guarulhos/SP",
   cep: "07143-222",
   cidade: "Guarulhos/SP",
   horario: "Sábados e domingos, das 9h às 17h",
-  whatsapp: "",                     // DDI + DDD + número, só dígitos. Ex.: 5511900000000
-  telefone: "",                     // telefone fixo da escola. Ex.: "(11) 2400-0000"
-  email: "",                        // e-mail da escola ou do programa
-  instagram: "",                    // só o usuário, sem @. Ex.: "escoladafamilia.ee"
-  // Fins de semana sem oficinas. Ex.: { data: "2026-12-26", motivo: "Recesso de fim de ano" }
+  whatsapp: "",
+  telefone: "",
+  email: "",
+  instagram: "",
   datasSemOficina: []
 };
 
-// Tipos de oficina e a cor do quadradinho de cada um.
 const TIPOS = {
   musica:     { nome: "Música",           cor: "#2456d6" },
   danca:      { nome: "Dança e capoeira", cor: "#c0262c" },
@@ -455,7 +437,6 @@ const TIPOS = {
   leitura:    { nome: "Leitura",          cor: "#0f766e" }
 };
 
-// Oficinas semanais. dia: "sabado" ou "domingo". Horas no formato "09:00".
 const OFICINAS = [
   { nome: "Violão para iniciantes", tipo: "musica", dia: "sabado", inicio: "09:00", fim: "10:30",
     local: "Sala 3", idade: "A partir de 10 anos",
@@ -483,7 +464,6 @@ const OFICINAS = [
     descricao: "Contos brasileiros e africanos lidos em roda, com empréstimo de livros." }
 ];
 
-// Eventos com data marcada (ano-mês-dia). Os que já passaram vão para "Já aconteceu".
 const EVENTOS = [
   { data: "2026-12-06", inicio: "14:00", nome: "Mostra de artesanato", tipo: "artesanato",
     descricao: "Exposição das peças feitas na oficina de crochê e bordado." },
@@ -495,10 +475,6 @@ const EVENTOS = [
     descricao: "Apresentação do coral comunitário no pátio da escola." }
 ];
 
-/* =========================================================================
-   LÓGICA — não precisa mexer abaixo daqui.
-   Para testar outra data: abra o site com ?agora=2026-12-19T10:00 no endereço.
-   ========================================================================= */
 document.documentElement.classList.add("js");
 
 const DIAS = ["sabado", "domingo"];
@@ -521,7 +497,7 @@ function lerAgora() {
 }
 function somarDias(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
 function fimDeSemana(d) {
-  const s = d.getDay(); // 0 = domingo, 6 = sábado
+  const s = d.getDay();
   if (s === 6) return { sabado: d, domingo: somarDias(d, 1) };
   if (s === 0) return { sabado: somarDias(d, -1), domingo: d };
   return { sabado: somarDias(d, 6 - s), domingo: somarDias(d, 7 - s) };
@@ -589,7 +565,6 @@ function linkSeta(texto, href, extra = {}) {
   return el("a", { class: "seta", href, ...extra }, texto);
 }
 
-/* ---------- Contatos ---------- */
 function contatos() {
   const lista = [];
   if (TEM_ZAP) lista.push({ rotulo: "WhatsApp", texto: foneBonito(CONFIG.whatsapp),
@@ -622,7 +597,6 @@ function montarContatos() {
     ...lista.map(c => el("li", {}, linkContato(c, "lk"))));
 }
 
-/* ---------- Topo: o que tem agora ou no próximo dia ---------- */
 function montarPainel() {
   const painel = document.getElementById("painel");
   const semana = hoje.getDay();
@@ -656,7 +630,6 @@ function montarPainel() {
   painel.replaceChildren(...partes);
 }
 
-/* ---------- Textos que dependem dos dados ---------- */
 function montarTextos() {
   const tiposUsados = Object.keys(TIPOS).filter(k => OFICINAS.some(o => o.tipo === k)).map(k => TIPOS[k].nome.toLowerCase());
   const h1 = document.getElementById("t-inicio");
@@ -679,14 +652,27 @@ function montarTextos() {
     `Oficinas culturais do Programa Escola da Família${ESCOLA ? " na " + ESCOLA : ""}, aos fins de semana${CONFIG.cidade ? ", em " + CONFIG.cidade : ""}.`;
 }
 
-/* ---------- Filtro por tipo e busca ---------- */
+const ICONES = {
+  todas: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+  musica: '<circle cx="8" cy="17.5" r="3"/><path d="M11 17.5V4c2.6.8 5.6 2.7 6.6 5.6"/>',
+  danca: '<circle cx="12" cy="4.5" r="1.9"/><path d="M12 7.6v6M12 13.6l-3 6.4M12 13.6l3.6 5.9M12 9.2L7.5 6.3M12 9.2l5.2 1.5"/>',
+  teatro: '<path d="M5 4.5h14V11a7 7 0 0 1-14 0z"/><path d="M8.5 9h2M13.5 9h2M9 13.4c1.7 1.6 4.3 1.6 6 0"/>',
+  artes: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-.8 1.9-1.8 0-1.2-1-1.6-1-2.7 0-1 .8-1.7 1.9-1.7h2.2a3.5 3.5 0 0 0 3.5-3.5c0-4.1-3.8-7.3-8.5-7.3z"/><circle class="ch" cx="8" cy="10.5" r="1.2"/><circle class="ch" cx="11.5" cy="7.5" r="1.2"/><circle class="ch" cx="15.5" cy="8.6" r="1.2"/>',
+  artesanato: '<circle cx="12.5" cy="11" r="7"/><path d="M6.5 8c3.6-1.2 8.4-1.2 12 0M5.7 11.5c4-1 9.6-1 13.6 0M7.5 15.1c3.2-.8 6.8-.8 10 0M7.4 17.4c-.9 1.5-2.2 2.4-3.9 2.3-.9 0-1.5.3-1.5.8"/>',
+  leitura: '<path d="M12 7c-1.8-1.6-4.6-2.3-8-2v13c3.4-.3 6.2.4 8 2M12 7c1.8-1.6 4.6-2.3 8-2v13c-3.4-.3-6.2.4-8 2M12 7v13"/>'
+};
+function icone(chave, cor) {
+  const s = el("span", { class: "ic", "aria-hidden": "true", style: cor ? `--c:${cor}` : "" });
+  s.innerHTML = `<svg viewBox="0 0 24 24">${ICONES[chave] || ICONES.todas}</svg>`;
+  return s;
+}
 const botoesTipo = {};
 function montarTipos() {
   const box = document.getElementById("tipos");
   const opcoes = [["todas", "Todas", null], ...Object.entries(TIPOS).filter(([k]) => OFICINAS.some(o => o.tipo === k)).map(([k, t]) => [k, t.nome, t.cor])];
   for (const [chave, nome, cor] of opcoes) {
     const b = el("button", { type: "button", class: "filtro" },
-      cor ? el("span", { class: "cor", style: `--c:${cor}`, "aria-hidden": "true" }) : null,
+      icone(chave, cor),
       el("span", { text: nome }), el("span", { class: "q" }));
     b.addEventListener("click", () => { estado.tipo = chave; atualizar(); });
     botoesTipo[chave] = b;
@@ -701,7 +687,6 @@ function atualizarTipos() {
 }
 function limparBusca() { estado.busca = ""; document.getElementById("busca").value = ""; }
 
-/* ---------- Programação: sábado e domingo lado a lado ---------- */
 function linhaOficina(o) {
   const msg = `Olá! Vi na ${DA_AGENDA} e quero participar da oficina "${o.nome}" (${NOME_DIA[o.dia].toLowerCase()}, ${hora(o.inicio)}). Como faço?`;
   return el("li", { class: "of" },
@@ -752,7 +737,6 @@ function atualizarGrade() {
   }));
 }
 
-/* ---------- Eventos ---------- */
 function linhaEvento(ev) {
   const d = deIso(ev.data), rel = relativo(d);
   const quando = `${rel ? rel + ", " : ""}${SEMANA[d.getDay()]} às ${hora(ev.inicio)}`;
@@ -779,7 +763,6 @@ function montarEventos() {
   }
 }
 
-/* ---------- Espaços ---------- */
 function montarEspacos() {
   const porLocal = new Map();
   for (const o of OFICINAS) {
@@ -798,7 +781,6 @@ function montarEspacos() {
   }));
 }
 
-/* ---------- Versão para imprimir ---------- */
 function montarImpressao() {
   const partes = [
     el("h1", { text: ESCOLA ? `Oficinas culturais na ${ESCOLA}` : "Oficinas culturais do Programa Escola da Família" }),
@@ -823,7 +805,6 @@ function montarImpressao() {
   document.getElementById("impressao").replaceChildren(...partes);
 }
 
-/* ---------- Menu, busca, impressão e barra do celular ---------- */
 function montarInteracoes() {
   const botao = document.getElementById("menu-botao");
   const menu = document.getElementById("menu");
@@ -852,7 +833,6 @@ function montarInteracoes() {
   }
 }
 
-/* ---------- Início ---------- */
 function atualizar() { atualizarTipos(); atualizarGrade(); }
 
 function iniciar() {
