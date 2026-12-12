@@ -1,203 +1,458 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-type="place">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agenda Cultural – Escola da Família</title>
+<title>Oficinas culturais · Escola da Família</title>
 <meta name="description" content="Oficinas culturais gratuitas de fim de semana do Programa Escola da Família: música, dança, teatro, artes, artesanato e leitura.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23ffe14d'/%3E%3Crect x='3' y='3' width='10' height='2' fill='%231d2b64'/%3E%3Crect x='3' y='7' width='10' height='2' fill='%231d2b64'/%3E%3Crect x='3' y='11' width='6' height='2' fill='%231d2b64'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7f7f5">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<meta name="site-kind" content="other">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f7f7f5'/%3E%3Ccircle cx='4' cy='4' r='1.6'/%3E%3Ccircle cx='8' cy='4' r='1.6'/%3E%3Ccircle cx='12' cy='4' r='1.6'/%3E%3Ccircle cx='4' cy='8' r='1.6'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23d0106f'/%3E%3Ccircle cx='12' cy='8' r='1.6'/%3E%3Ccircle cx='4' cy='12' r='1.6'/%3E%3Ccircle cx='8' cy='12' r='1.6'/%3E%3Ccircle cx='12' cy='12' r='1.6'/%3E%3C/svg%3E">
 <style>
+  /* Figtree (OFL), a fonte do tema neutro do Astryx, servida da pasta fontes/: nada é carregado de fora. */
+  @font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url("fontes/figtree-latin-400-normal.woff2") format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Figtree";font-style:normal;font-weight:500;font-display:swap;src:url("fontes/figtree-latin-500-normal.woff2") format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Figtree";font-style:normal;font-weight:400;font-display:swap;src:url("fontes/figtree-latin-ext-400-normal.woff2") format("woff2");
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:"Figtree";font-style:normal;font-weight:500;font-display:swap;src:url("fontes/figtree-latin-ext-500-normal.woff2") format("woff2");
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
   :root{
-    --papel:#ffffff;
-    --caneta:#1d2b64;          /* azul de caneta: texto */
-    --caneta-suave:#4a5687;    /* texto secundário (contraste AA) */
-    --pauta:#c9d8f0;           /* linhas de caderno */
-    --margem:#d33a3a;          /* linha vermelha da margem */
-    --marca:#ffe14d;           /* marca-texto: o que está selecionado */
-    --zap:#157347;
-    --fonte:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    --placa:"Bahnschrift","DIN Alternate","DIN 2014","Roboto Condensed","Arial Narrow",var(--fonte);
-    --col-hora:5.5rem;
+    --bg:#f7f7f5;            /* fundo: off-white */
+    --surface:#ebebe8;       /* um passo abaixo do fundo */
+    --ink:#000;              /* texto */
+    --muted:#4d4d4a;         /* texto secundário (7,9:1 no fundo) */
+    --rule:rgba(0,0,0,.14);  /* linhas finas */
+    --rule-forte:rgba(0,0,0,.32);
+    --accent:#d0106f;        /* o único destaque: botão principal, foco, "agora" */
+    --accent-hover:#ad0c5c;
+    --accent-texto:#ad0c5c;   /* magenta para texto: 5,9:1 até no cinza */
+    --inv-bg:#000;
+    --inv-ink:#f7f7f5;
+    --inv-muted:#a6a6a2;
+    --aviso:#fae19e;
+    --font:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    --gut:24px;
+    --secao:clamp(72px,10vw,128px);
+    --nav-h:72px;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--papel);color:var(--caneta);font-family:var(--fonte);font-size:1.125rem;line-height:1.55}
-  h1,h2,h3{margin:0;line-height:1.2}
+  html{-webkit-text-size-adjust:100%;background:var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--font);font-feature-settings:"tnum" 0}
+  h1,h2,h3,h4{margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.15}
   p{margin:0}
-  a{color:var(--caneta);text-underline-offset:.18em}
-  button{font:inherit;color:inherit}
-  :focus-visible{outline:3px solid var(--caneta);outline-offset:3px}
-  .wrap{max-width:60rem;margin-inline:auto;padding-inline:1.25rem}
-  .pular{position:absolute;left:-999px;top:0;background:var(--marca);padding:.75rem 1rem;z-index:10}
-  .pular:focus{left:1rem}
+  ul,ol{margin:0;padding:0;list-style:none}
+  button,input{font:inherit;color:inherit}
+  svg{flex:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{width:min(100% - 2*var(--gut),1200px);margin-inline:auto}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .pular{position:absolute;left:8px;top:8px;z-index:50;background:var(--ink);color:var(--bg);padding:12px 16px;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .pular:focus{clip-path:none;width:auto;height:auto;overflow:visible}
+  .muted{color:var(--muted)}
+  .num{font-variant-numeric:tabular-nums}
 
-  /* faixa de demonstração */
-  .demo{background:var(--marca);font-size:.95rem;padding:.6rem 0}
-  .demo strong{font-weight:700}
+  /* links: o sublinhado se desenha no hover */
+  .lk{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease}
+  .lk:hover{background-size:100% 1px}
+  .lk-fixo{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .lk-fixo:hover{color:var(--accent)}
+  .seta{display:inline-flex;align-items:center;min-height:44px;gap:.4em;color:var(--accent-texto);font-weight:500;text-decoration:none}
+  .seta::after{content:"→";transition:transform .2s ease}
+  .seta:hover::after{transform:translateX(3px)}
+  .seta:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 
-  /* topo */
-  .topo{padding-top:2rem}
-  .programa{font-weight:600;color:var(--caneta-suave);font-size:1rem}
-  .topo h1{font-size:clamp(1.85rem,5.2vw,2.75rem);font-weight:800;letter-spacing:-.015em;max-width:20ch;margin-top:.35rem}
-  .sub{margin-top:.6rem;color:var(--caneta-suave);max-width:52ch}
+  /* botões: um par só */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.35rem;border:1px solid var(--ink);
+       border-radius:0;background:transparent;color:var(--ink);font-weight:500;font-size:1rem;text-decoration:none;cursor:pointer;
+       transition:transform .12s ease,background-color .2s ease,border-color .2s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px)}
+  .btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-p:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+  .btn-s:hover{background:var(--surface)}
 
-  /* sábado e domingo: o elemento principal */
-  .dias{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.75rem}
-  .dia{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem;text-align:left;background:var(--papel);
-       border:2px solid var(--pauta);border-radius:4px;padding:.9rem 1rem 1rem;cursor:pointer;min-height:7.5rem}
-  .dia:hover{border-color:var(--caneta-suave)}
-  .dia[aria-pressed="true"]{border-color:var(--caneta)}
-  .dia-nome{font-family:var(--placa);font-weight:700;font-size:clamp(2.1rem,9vw,3.9rem);line-height:1;letter-spacing:-.01em;
-            padding:0 .1em;margin-left:-.1em;
-            background-image:linear-gradient(transparent 56%,var(--marca) 56%,var(--marca) 94%,transparent 94%);
-            background-repeat:no-repeat;background-size:0% 100%;transition:background-size .45s cubic-bezier(.2,.7,.3,1)}
-  .dia[aria-pressed="true"] .dia-nome{background-size:100% 100%}
-  .dia-data{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .45rem;font-weight:600;margin-top:.35rem}
-  .dia-qtd{color:var(--caneta-suave);font-size:1rem}
-  .selo{display:inline-block;font-size:.85rem;font-weight:700;color:#fff;background:var(--margem);border-radius:3px;padding:.05rem .45rem}
+  .demo{background:var(--aviso);font-size:.9375rem;padding:10px 0}
 
-  /* tipos de oficina */
-  .tipos{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 .75rem;padding:0;border:0}
-  .tipos legend{font-weight:600;margin-bottom:.5rem;padding:0}
-  .chip{display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;padding:.45rem .95rem;border:1.5px solid var(--pauta);
-        border-radius:999px;background:var(--papel);cursor:pointer;font-size:1rem}
-  .chip:hover{border-color:var(--caneta-suave)}
-  .chip[aria-pressed="true"]{background:var(--marca);border-color:var(--caneta);font-weight:600}
-  .chip .qtd{color:var(--caneta-suave);font-size:.9rem;font-variant-numeric:tabular-nums}
-  .cor{width:.8rem;height:.8rem;border-radius:2px;flex:none;background:var(--c)}
-  .contagem{color:var(--caneta-suave);font-size:1rem;margin-bottom:.75rem}
+  /* ---------- cabeçalho ---------- */
+  .nav{position:relative;z-index:20;border-bottom:1px solid var(--rule);background:var(--bg)}
+  .nav-in{display:flex;align-items:center;gap:2rem;min-height:var(--nav-h)}
+  .marca{display:flex;align-items:center;min-height:44px;gap:.7rem;margin-right:auto;color:var(--ink);text-decoration:none;font-weight:500;font-size:1.0625rem;letter-spacing:-.01em}
+  .marca small{font-size:.9375rem;font-weight:400;color:var(--muted)}
+  .menu{display:flex;align-items:center;gap:2rem}
+  .menu ul{display:flex;gap:1.75rem}
+  .menu a.lk{font-size:1rem;padding-block:.35rem}
+  .menu-botao{display:none;min-height:44px;padding:0 1rem;border:1px solid var(--rule-forte);background:transparent;cursor:pointer;font-weight:500}
+  @media (max-width:899px){
+    .marca small{display:none}
+    .menu-botao{display:inline-flex;align-items:center}
+    .js .menu{display:none}
+    .js .menu.aberto{display:flex;position:fixed;inset:var(--menu-top,var(--nav-h)) 0 0 0;z-index:40;flex-direction:column;align-items:stretch;gap:2rem;
+                     background:var(--bg);padding:32px var(--gut);border-top:1px solid var(--rule);overflow:auto}
+    .menu ul{flex-direction:column;gap:0}
+    .menu ul a.lk{display:block;font-size:1.75rem;letter-spacing:-.02em;padding:.6rem 0;border-bottom:1px solid var(--rule);background:none}
+  }
 
-  /* grade de horários: caderno com margem vermelha */
-  .grade{list-style:none;margin:0;padding:0;border-top:1px solid var(--pauta)}
-  .linha{display:grid;grid-template-columns:var(--col-hora) 1fr;border-bottom:1px solid var(--pauta)}
-  .hora{font-family:var(--placa);font-variant-numeric:tabular-nums;text-align:right;padding:1.05rem .8rem 1rem 0;border-right:2px solid var(--margem)}
-  .hora .ini{display:block;font-size:1.45rem;font-weight:700;line-height:1.1}
-  .hora .fim{display:block;font-size:.95rem;color:var(--caneta-suave);margin-top:.2rem;white-space:nowrap}
-  .conteudo{padding:1rem 0 1.15rem 1rem;min-width:0}
-  .conteudo h3{font-size:1.3rem;font-weight:700}
-  .tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.95rem;font-weight:600;margin-top:.3rem}
-  .onde{color:var(--caneta-suave);font-size:1rem}
-  .desc{margin:.5rem 0 .8rem;max-width:60ch}
-  .agora{display:inline-block;background:var(--marca);font-size:.9rem;font-weight:700;padding:.05rem .45rem;border-radius:3px;margin-bottom:.35rem}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.65rem 1.15rem;border-radius:6px;
-       font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer}
-  .btn-zap{background:var(--zap);color:#fff}
-  .btn-zap:hover{background:#0f5c38}
-  .btn-linha{background:var(--papel);border-color:var(--caneta);color:var(--caneta)}
-  .btn-linha:hover{background:var(--marca)}
-  .aviso-zap{font-size:.95rem;color:var(--caneta-suave);margin-top:1rem}
-  .vazio{padding:1.5rem 0;border-bottom:1px solid var(--pauta)}
-  .vazio p{margin-bottom:.9rem}
-  .vazio .acoes{display:flex;flex-wrap:wrap;gap:.6rem}
+  /* ---------- topo ---------- */
+  .hero{padding-block:0 72px}
+  .hero-fotos{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:32px;margin-bottom:56px}
+  .hero-fotos .foto{aspect-ratio:4/3}
+  .hero-in{display:grid;gap:48px}
+  @media (min-width:900px){.hero-in{grid-template-columns:1fr 1fr;gap:24px;align-items:start}}
+  .hero h1{font-size:clamp(2.4rem,5.4vw,4.5rem);line-height:1.04;letter-spacing:-.035em;max-width:13ch}
+  .hero h1 .h1-escola{display:block;font-size:clamp(1.375rem,2vw,1.75rem);line-height:1.25;letter-spacing:-.02em;margin-top:16px;text-wrap:balance}
+  .hero .sub{font-size:clamp(1.125rem,1.6vw,1.25rem);line-height:1.5;margin-top:28px;max-width:34ch;color:var(--muted)}
+  .hero .btn{margin-top:36px}
+  .painel{background:var(--surface);padding:32px 36px 36px}
+  .painel-titulo{font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
+  .painel-sub{color:var(--muted);font-size:1rem;margin-top:4px}
+  .painel ul{margin-top:20px}
+  .painel li{display:grid;grid-template-columns:4.75rem 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+  .painel li:last-child{border-bottom:0}
+  .painel .h{font-weight:500}
+  .painel .o{display:block;font-weight:500}
+  .painel .l{display:block;color:var(--muted);font-size:1rem}
+  .painel .seta{margin-top:12px}
+  .agora{display:inline-block;color:var(--accent-texto);font-size:.875rem;font-weight:500;margin-bottom:2px}
+  @media (prefers-reduced-motion:no-preference){
+    [data-enter] > *{animation:entra .7s cubic-bezier(.2,.7,.2,1) both}
+    [data-enter] > :nth-child(2){animation-delay:.08s}
+    [data-enter] > :nth-child(3){animation-delay:.16s}
+    [data-enter] > :nth-child(4){animation-delay:.24s}
+    @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+
+  /* ---------- seções ---------- */
+  .secao{padding-block:var(--secao);border-top:1px solid var(--rule)}
+  .cabeca{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;margin-bottom:48px}
+  .cabeca h2{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.03em}
+  .cabeca p{color:var(--muted);font-size:1rem}
+  .cabeca p .lk-botao{margin-left:.75rem}
+  .lk-botao{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font-size:1rem;min-height:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .lk-botao:hover{color:var(--accent)}
+
+  /* filtros */
+  .ferramentas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:12px}
+  .tipos{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
+  .tipos legend{padding:0;margin-bottom:10px;font-size:.875rem;color:var(--muted)}
+  .filtro{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .9rem;border:1px solid var(--rule-forte);border-radius:0;
+          background:transparent;cursor:pointer;font-size:.9375rem;transition:background-color .15s ease}
+  .filtro:hover{background:var(--surface)}
+  .filtro[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .filtro .q{color:var(--muted);font-variant-numeric:tabular-nums}
+  .filtro[aria-pressed="true"] .q{color:var(--inv-muted)}
+  .cor{width:10px;height:10px;flex:none;background:var(--c)}
+  .busca{width:16rem}
+  .busca label{display:block;font-size:.875rem;color:var(--muted);margin-bottom:10px}
+  .busca .campo{position:relative;display:block}
+  .busca input{width:100%;min-height:44px;border:1px solid var(--rule-forte);border-radius:0;background:transparent;padding:0 12px 0 40px;font-size:1rem}
+  .busca input::placeholder{color:var(--muted)}
+  .busca svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+  @media (max-width:640px){.busca{width:100%}}
+  .contagem{color:var(--muted);font-size:.9375rem;margin:8px 0 40px}
+
+  /* grade: sábado e domingo lado a lado */
+  .dias{display:grid;gap:56px}
+  @media (min-width:900px){.dias{grid-template-columns:1fr 1fr;gap:24px}}
+  .dia-cabeca{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+  .dia h3{font-size:clamp(1.5rem,2.4vw,1.875rem);letter-spacing:-.025em}
+  .dia-cabeca .rel{font-size:.9375rem;color:var(--accent-texto);font-weight:500;white-space:nowrap}
+  .of{display:grid;grid-template-columns:5rem 1fr;gap:16px;padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+  .of .h{font-size:1.25rem;font-weight:500;line-height:1.3}
+  .of .f{display:block;color:var(--muted);font-size:.9375rem;margin-top:2px}
+  .of h4{font-size:1.25rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--muted);font-size:1rem;margin-top:4px}
+  .meta .tipo{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+  .meta > span + span::before{content:"·";margin-right:10px;color:var(--muted)}
+  .of .desc{color:var(--muted);font-size:1rem;margin-top:8px;max-width:52ch}
+  .of .seta{margin-top:4px}
+  .vazio{padding:24px 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+  .vazio .acoes{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px}
+  .vazio button{border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:.2em;min-height:44px}
+  .nota{color:var(--muted);font-size:.9375rem;margin-top:32px;max-width:60ch}
 
   /* eventos */
-  section{margin-top:3.25rem}
-  section > h2{font-size:1.65rem;font-weight:800;margin-bottom:.4rem}
-  .intro{color:var(--caneta-suave);margin-bottom:1rem;max-width:56ch}
-  .data-bloco{text-align:right;padding:1rem .8rem 1rem 0;border-right:2px solid var(--margem);font-family:var(--placa)}
-  .data-bloco .num{display:block;font-size:2.3rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
-  .data-bloco .mes,.data-bloco .sem{display:block;font-size:.95rem}
-  .data-bloco .sem{color:var(--caneta-suave)}
-  .quando{font-weight:600;font-size:1rem;margin-top:.25rem}
-  .passados{margin-top:1rem}
-  .passados summary{cursor:pointer;font-weight:600;padding:.5rem 0;min-height:2.75rem}
-  .passados .linha{color:var(--caneta-suave)}
+  .eventos{display:grid}
+  .eventos-grade{display:grid;gap:48px}
+  @media (min-width:900px){.eventos-grade{grid-template-columns:2fr 1fr;gap:24px;align-items:start}}
 
-  /* sobre e como chegar */
-  .info{border-top:2px solid var(--caneta);padding-top:2rem;display:grid;gap:2.25rem}
-  @media (min-width:720px){.info{grid-template-columns:1fr 1fr;gap:3rem}}
-  .info h2{font-size:1.35rem;font-weight:800;margin-bottom:.6rem}
-  .info p{margin-bottom:.75rem;max-width:52ch}
-  .info .btn{margin-top:.25rem}
+  /* ---------- fotos ---------- */
+  .foto{margin:0;overflow:hidden;background:var(--surface)}
+  .foto img{display:block;width:100%;height:100%;object-fit:cover}
+  .foto-ev{aspect-ratio:4/5}
+  .foto-ev img{object-position:50% 30%}
+  .par{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+  .par .foto{aspect-ratio:1/1}
+  .ev{display:grid;grid-template-columns:5.5rem 1fr;gap:16px;padding:24px 0 26px;border-bottom:1px solid var(--rule)}
+  .ev .d{font-size:clamp(2rem,3vw,2.5rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .ev .m{display:block;color:var(--muted);font-size:.9375rem;margin-top:6px}
+  .ev .nome{font-size:1.25rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+  .ev .quando{font-size:1rem;margin-top:4px}
+  .ev .desc{color:var(--muted);font-size:1rem;margin-top:8px;max-width:52ch}
+  .passados{margin-top:28px}
+  .passados summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;width:max-content}
+  .passados .ev{color:var(--muted)}
 
-  footer{margin-top:3.5rem;padding-block:1.5rem 2.5rem;color:var(--caneta-suave);font-size:.95rem;
-         background:linear-gradient(var(--pauta),var(--pauta)) top center / calc(100% - 2.5rem) 1px no-repeat}
-  footer p{margin-bottom:.4rem}
+  /* espaços */
+  .espacos{display:grid;gap:40px 24px}
+  @media (min-width:640px){.espacos{grid-template-columns:1fr 1fr}}
+  @media (min-width:1024px){.espacos{grid-template-columns:repeat(3,1fr)}}
+  .espaco .nome{font-size:1.125rem;font-weight:500;letter-spacing:-.01em;margin-bottom:10px}
+  .espaco li{display:grid;grid-template-columns:5.5rem 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:1rem}
+  .espaco li .q{color:var(--muted);font-variant-numeric:tabular-nums}
 
-  @media (max-width:480px){
-    :root{--col-hora:4.9rem}
-    .hora .ini{font-size:1.2rem}
-    .hora .fim{font-size:.85rem}
-    .dia{padding:.75rem .8rem .85rem;min-height:6.75rem}
-    .conteudo{padding-left:.85rem}
+  /* sobre */
+  .sobre{display:grid;gap:48px}
+  @media (min-width:900px){.sobre{grid-template-columns:1fr 1fr;gap:24px}}
+  .sobre h2{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.03em;max-width:16ch}
+  .sobre p{font-size:1.125rem;line-height:1.6;max-width:46ch}
+  .sobre p + p{margin-top:16px}
+  .sobre h3{font-size:1.25rem;font-weight:500;letter-spacing:-.01em;margin-bottom:12px}
+
+  /* como chegar */
+  .momento{font-size:clamp(2.25rem,6.4vw,5.75rem);line-height:1.02;letter-spacing:-.035em;max-width:18ch;margin:-8px 0 56px}
+  .momento a{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 96%/0 2px no-repeat;transition:background-size .35s ease}
+  .momento a:hover{background-size:100% 2px}
+  .visita{display:grid;gap:24px}
+  @media (min-width:900px){.visita{grid-template-columns:1fr 1fr}}
+  .visita .bloco{background:var(--surface);padding:36px 40px 40px}
+  .rotulo{font-size:.875rem;color:var(--muted)}
+  .visita .valor{font-size:1.25rem;line-height:1.5;margin-top:6px}
+  .visita .bloco + .bloco{margin-top:0}
+  .contatos li{display:grid;grid-template-columns:7rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:1.0625rem}
+  .contatos li{align-items:center;padding:4px 0}
+  .contatos a{display:inline-flex;align-items:center;min-height:44px}
+  .contatos .rotulo{padding-top:2px}
+  .visita .btn{margin-top:28px}
+
+  /* rodapé: a única faixa escura */
+  .rodape{background:var(--inv-bg);color:var(--inv-ink);padding-block:80px}
+  .rodape a{color:var(--inv-ink)}
+  .rodape :focus-visible{outline-color:var(--inv-ink)}
+  .rodape-in{display:grid;gap:40px 24px}
+  @media (min-width:900px){.rodape-in{grid-template-columns:2fr 1fr 1fr}}
+  .rodape .nome{font-size:clamp(1.75rem,3vw,2.5rem);letter-spacing:-.03em;line-height:1.1}
+  .rodape .nome + p{color:var(--inv-muted);margin-top:12px;max-width:36ch;font-size:1rem}
+  .rodape .rodape-rotulo{font-size:.875rem;font-weight:400;letter-spacing:0;color:var(--inv-muted);margin-bottom:12px}
+  .rodape li{font-size:1rem;min-height:44px;display:flex;align-items:center}
+  .rodape li a{display:inline-flex;align-items:center;min-height:44px}
+
+  /* barra do celular */
+  .barra-cel{display:none}
+  @media (max-width:899px){
+    .barra-cel{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px var(--gut) calc(12px + env(safe-area-inset-bottom));
+               background:var(--bg);border-top:1px solid var(--rule);transform:translateY(110%);transition:transform .25s ease}
+    .barra-cel.visivel{transform:none}
+    .barra-cel .btn{width:100%}
+    body{padding-bottom:76px}
+    .hero{padding-block:0 64px}
+    .hero-fotos{padding-top:16px;margin-bottom:40px}
+    body.sem-barra{padding-bottom:0}
+    .foto-ev{aspect-ratio:4/3}
+    .hero .btn{width:100%}
+    .painel{padding:24px 20px 28px}
+    .visita .bloco{padding:28px 20px 32px}
+    .cabeca{margin-bottom:32px}
   }
-  @media (prefers-reduced-motion:reduce){.dia-nome{transition:none}}
+  @media (max-width:639px){.hero-fotos{grid-template-columns:1fr}.hero-fotos .foto + .foto{display:none}}
+  @media (max-width:899px) and (prefers-reduced-motion:reduce){.barra-cel{transition:none}}
+
+  /* impressão: a programação inteira numa folha */
+  .impressao{display:none}
+  @media print{
+    body > :not(.impressao){display:none !important}
+    body{background:#fff;padding:0}
+    .impressao{display:block;color:#000;font-size:11pt}
+    .impressao h1{font-size:18pt;letter-spacing:0}
+    .impressao h2{font-size:13pt;letter-spacing:0;margin:14pt 0 6pt}
+    .impressao table{width:100%;border-collapse:collapse}
+    .impressao th,.impressao td{border-bottom:1px solid #999;padding:4pt 6pt 4pt 0;text-align:left;vertical-align:top}
+    .impressao p{margin-top:6pt}
+  }
 </style>
 </head>
 <body>
 <a class="pular" href="#programacao">Pular para a programação</a>
 
-<div class="demo" id="demo" hidden>
-  <div class="wrap"><strong>Demonstração:</strong> oficinas, horários e eventos são exemplos. Troque pelos dados reais da escola antes de divulgar.</div>
-</div>
-
-<header class="topo wrap">
-  <p class="programa" id="programa">Programa Escola da Família</p>
-  <h1>Oficinas culturais deste fim de semana</h1>
-  <p class="sub" id="sub"></p>
-  <div class="dias" id="dias" role="group" aria-label="Escolha o dia"></div>
+<header class="nav">
+  <div class="demo" id="demo" hidden>
+    <div class="wrap"><strong>Demonstração:</strong> as oficinas e os eventos são exemplos. Troque pela programação real antes de divulgar.</div>
+  </div>
+  <div class="wrap nav-in">
+    <a class="marca" href="#inicio">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="2.4"/><circle cx="11" cy="3" r="2.4"/><circle cx="19" cy="3" r="2.4"/><circle cx="3" cy="11" r="2.4"/><circle cx="11" cy="11" r="2.4" fill="#d0106f"/><circle cx="19" cy="11" r="2.4"/><circle cx="3" cy="19" r="2.4"/><circle cx="11" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/></g></svg>
+      <span>Agenda Cultural <small id="marca-escola"></small></span>
+    </a>
+    <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a class="lk" href="#programacao">Programação</a></li>
+        <li><a class="lk" href="#eventos">Eventos</a></li>
+        <li><a class="lk" href="#espacos">Espaços</a></li>
+        <li><a class="lk" href="#visita" id="nav-visita">Como chegar</a></li>
+      </ul>
+      <a class="btn btn-p" data-zap href="#" target="_blank" rel="noopener">Falar com a escola</a>
+    </nav>
+  </div>
 </header>
 
-<main class="wrap" id="programacao">
-  <fieldset class="tipos" id="tipos">
-    <legend>Tipo de oficina</legend>
-  </fieldset>
-  <p class="contagem" id="contagem" aria-live="polite"></p>
-  <div id="grade"></div>
-  <noscript><p>Ative o JavaScript do navegador para ver a programação.</p></noscript>
-  <p class="aviso-zap">O botão <strong>Quero participar</strong> abre o WhatsApp da escola com a mensagem pronta.</p>
-
-  <section aria-labelledby="t-eventos">
-    <h2 id="t-eventos">Eventos especiais</h2>
-    <p class="intro">Apresentações e encontros abertos a toda a comunidade.</p>
-    <div id="eventos"></div>
+<main>
+  <section class="hero" id="inicio" aria-labelledby="t-inicio">
+    <div class="wrap hero-fotos">
+      <figure class="foto"><img src="fotos/escola-portao.webp" width="600" height="450" alt="Portão de entrada da escola, com muros grafitados" fetchpriority="high" decoding="async"></figure>
+      <figure class="foto"><img src="fotos/escola-cartazes.webp" width="863" height="647" alt="Mural com cartazes escritos à mão pelos estudantes" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="wrap hero-in">
+      <div data-enter>
+        <h1 id="t-inicio">Oficinas culturais na escola</h1>
+        <p class="sub" id="hero-sub"></p>
+        <a class="btn btn-p" id="hero-acao" href="#programacao">Ver a programação</a>
+      </div>
+      <div class="painel" id="painel" aria-live="polite"></div>
+    </div>
   </section>
 
-  <section class="info" aria-label="Sobre o programa e como chegar">
-    <div>
-      <h2>Sobre o programa</h2>
-      <p>O Programa Escola da Família, da Secretaria da Educação do Estado de São Paulo, abre escolas estaduais aos fins de semana desde 2003, com atividades gratuitas para toda a comunidade.</p>
-      <p>Esta agenda mostra as oficinas culturais da nossa escola. Não é preciso ser aluno para participar.</p>
+  <section class="secao" id="programacao" aria-labelledby="t-programacao">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 id="t-programacao">Programação do fim de semana</h2>
+        <p><span id="programacao-datas"></span><button type="button" class="lk-botao" id="imprimir">Imprimir</button></p>
+      </div>
+      <div class="ferramentas">
+        <fieldset class="tipos" id="tipos"><legend>Tipo de oficina</legend></fieldset>
+        <div class="busca">
+          <label for="busca">Buscar pelo nome</label>
+          <span class="campo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="busca" placeholder="Buscar oficina" autocomplete="off"></span>
+        </div>
+      </div>
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+      <div class="dias" id="dias"></div>
+      <noscript><p>Ative o JavaScript do navegador para ver a programação.</p></noscript>
+      <p class="nota" id="nota-participar">Quero participar abre o WhatsApp da escola com a mensagem pronta. A equipe do programa responde com os detalhes.</p>
     </div>
-    <div>
-      <h2>Como chegar</h2>
-      <p id="endereco"></p>
-      <p id="horario"></p>
-      <p><a id="mapa" href="#" target="_blank" rel="noopener">Abrir o endereço no mapa</a></p>
-      <a class="btn btn-zap" id="zap-geral" href="#" target="_blank" rel="noopener">Falar com a escola</a>
+  </section>
+
+  <section class="secao" id="eventos" aria-labelledby="t-eventos">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 id="t-eventos">Eventos especiais</h2>
+        <p>Apresentações e encontros abertos à comunidade</p>
+      </div>
+      <div class="eventos-grade">
+        <div id="lista-eventos"></div>
+        <figure class="foto foto-ev"><img src="fotos/escola-boneca.webp" width="425" height="531" alt="Boneca de papel com vestido de chita, feita em oficina de artes" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="espacos" aria-labelledby="t-espacos">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2 id="t-espacos">Onde fica cada oficina</h2>
+        <p id="espacos-linha"></p>
+      </div>
+      <ul class="espacos" id="lista-espacos"></ul>
+    </div>
+  </section>
+
+  <section class="secao" id="sobre" aria-labelledby="t-sobre">
+    <div class="wrap sobre">
+      <div>
+        <h2 id="t-sobre">O Programa Escola da Família</h2>
+      </div>
+      <div>
+        <p>O programa, da Secretaria da Educação do Estado de São Paulo, abre escolas estaduais aos fins de semana desde 2003, com atividades gratuitas para quem mora no bairro. Educadores universitários e voluntários conduzem as oficinas.</p>
+        <p id="sobre-participar"></p>
+        <div class="par">
+          <figure class="foto"><img src="fotos/escola-argila.webp" width="425" height="425" alt="Peças de argila modeladas pelos estudantes sobre uma carteira" loading="lazy" decoding="async"></figure>
+          <figure class="foto"><img src="fotos/escola-eletivas.webp" width="427" height="427" alt="Quadro de avisos com cartazes das disciplinas eletivas" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="visita" aria-labelledby="t-visita">
+    <div class="wrap">
+      <div class="cabeca"><h2 id="t-visita">Como chegar</h2></div>
+      <p class="momento"><a id="endereco-grande" href="#" target="_blank" rel="noopener"></a></p>
+      <div class="visita">
+        <div class="bloco">
+          <p class="rotulo">Horário</p>
+          <p class="valor" id="horario"></p>
+          <p class="rotulo" style="margin-top:24px" id="rotulo-endereco">Endereço</p>
+          <p class="valor" id="endereco"></p>
+        </div>
+        <div class="bloco">
+          <ul class="contatos" id="contatos"></ul>
+          <a class="btn btn-p" data-zap href="#" target="_blank" rel="noopener">Falar com a escola</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <p id="atualizado"></p>
-  <p>Este site não coleta dados de quem visita e não publica fotos de alunos.</p>
-  <p id="credito"></p>
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape-in">
+      <div>
+        <p class="nome">Agenda Cultural</p>
+        <p id="rodape-texto"></p>
+      </div>
+      <div>
+        <p class="rodape-rotulo" id="rodape-rotulo-end">Endereço</p>
+        <ul id="rodape-endereco"></ul>
+      </div>
+      <div>
+        <p class="rodape-rotulo">Nesta página</p>
+        <ul>
+          <li><a class="lk" href="#programacao">Programação</a></li>
+          <li><a class="lk" href="#eventos">Eventos especiais</a></li>
+          <li><a class="lk" href="#espacos">Onde fica cada oficina</a></li>
+          <li><a class="lk" href="#sobre">O programa</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 </footer>
+
+<nav class="actionbar barra-cel" id="barra-cel" aria-label="Ação rápida">
+  <a class="btn btn-p" data-zap href="#" target="_blank" rel="noopener">Falar com a escola</a>
+</nav>
+
+<div class="impressao" id="impressao"></div>
 
 <script>
 /* =========================================================================
    DADOS DA ESCOLA — para atualizar o site, edite só esta parte.
+   Campo vazio ("") some do site sozinho.
    ========================================================================= */
 const CONFIG = {
-  demo: true,                       // mude para false quando os dados forem reais
-  escola: "E.E. [Nome da Escola]",
-  endereco: "[Rua, número], [Bairro], Guarulhos/SP",
+  demo: true,                       // mude para false quando as oficinas forem as reais
+  escola: "E.E. Professor Flávio Xavier Arantes",   // vazio: o site fala só "a escola"
+  endereco: "Rua Miguel Fernandes Maldonado, 276, Jardim Santa Rita, Guarulhos/SP", // vazio: some o mapa
+  cep: "07143-222",
+  cidade: "Guarulhos/SP",
   horario: "Sábados e domingos, das 9h às 17h",
   whatsapp: "",                     // DDI + DDD + número, só dígitos. Ex.: 5511900000000
-  atualizadoEm: "2026-12-12",       // data da última atualização (ano-mês-dia)
+  telefone: "",                     // telefone fixo da escola. Ex.: "(11) 2400-0000"
+  email: "",                        // e-mail da escola ou do programa
+  instagram: "",                    // só o usuário, sem @. Ex.: "escoladafamilia.ee"
   // Fins de semana sem oficinas. Ex.: { data: "2026-12-26", motivo: "Recesso de fim de ano" }
   datasSemOficina: []
 };
 
-// Cores de cartolina para cada tipo de oficina.
+// Tipos de oficina e a cor do quadradinho de cada um.
 const TIPOS = {
-  musica:     { nome: "Música",           cor: "#2f6fde" },
-  danca:      { nome: "Dança e capoeira", cor: "#e0457b" },
-  teatro:     { nome: "Teatro",           cor: "#f07c1e" },
-  artes:      { nome: "Artes visuais",    cor: "#2e9e5b" },
-  artesanato: { nome: "Artesanato",       cor: "#d9a400" },
-  leitura:    { nome: "Leitura",          cor: "#8a5cd1" }
+  musica:     { nome: "Música",           cor: "#2456d6" },
+  danca:      { nome: "Dança e capoeira", cor: "#c0262c" },
+  teatro:     { nome: "Teatro",           cor: "#c25e0a" },
+  artes:      { nome: "Artes visuais",    cor: "#2f7d33" },
+  artesanato: { nome: "Artesanato",       cor: "#9a7a00" },
+  leitura:    { nome: "Leitura",          cor: "#0f766e" }
 };
 
 // Oficinas semanais. dia: "sabado" ou "domingo". Horas no formato "09:00".
@@ -207,22 +462,22 @@ const OFICINAS = [
     descricao: "Primeiros acordes e músicas populares brasileiras. Se tiver violão, traga o seu." },
   { nome: "Dança urbana", tipo: "danca", dia: "sabado", inicio: "10:30", fim: "12:00",
     local: "Pátio coberto", idade: "A partir de 12 anos",
-    descricao: "Passos de hip-hop e breaking, com montagem de coreografia para o sarau de fim de ano." },
+    descricao: "Passos de hip-hop e breaking. A turma monta uma coreografia para o sarau de fim de ano." },
   { nome: "Teatro: jogos e improviso", tipo: "teatro", dia: "sabado", inicio: "14:00", fim: "15:30",
     local: "Sala de leitura", idade: "A partir de 10 anos",
-    descricao: "Exercícios de voz, corpo e improviso em grupo. Não precisa ter experiência." },
+    descricao: "Jogos de improviso em grupo e exercícios de voz. Não precisa ter experiência." },
   { nome: "Crochê e bordado", tipo: "artesanato", dia: "sabado", inicio: "14:00", fim: "16:00",
     local: "Sala 5", idade: "Jovens e adultos",
     descricao: "Pontos básicos de crochê e bordado. Traga agulha e linha, se tiver." },
   { nome: "Capoeira", tipo: "danca", dia: "domingo", inicio: "09:00", fim: "10:30",
     local: "Quadra", idade: "Todas as idades",
-    descricao: "Ginga, roda e música da capoeira, com os instrumentos tocados pela própria turma." },
+    descricao: "Ginga e roda de capoeira. A própria turma toca os instrumentos." },
   { nome: "Coral comunitário", tipo: "musica", dia: "domingo", inicio: "10:30", fim: "12:00",
     local: "Sala 3", idade: "A partir de 8 anos",
     descricao: "Aquecimento vocal e ensaio do repertório da Cantata de Natal." },
   { nome: "Desenho e pintura", tipo: "artes", dia: "domingo", inicio: "14:00", fim: "15:30",
     local: "Sala 2", idade: "A partir de 7 anos",
-    descricao: "Desenho, pintura com guache e criação de painéis para o mural da escola." },
+    descricao: "Desenho e pintura com guache. A turma também faz painéis para o mural da escola." },
   { nome: "Contação de histórias", tipo: "leitura", dia: "domingo", inicio: "15:30", fim: "16:30",
     local: "Sala de leitura", idade: "Crianças com um responsável",
     descricao: "Contos brasileiros e africanos lidos em roda, com empréstimo de livros." }
@@ -235,7 +490,7 @@ const EVENTOS = [
   { data: "2026-12-13", inicio: "10:00", nome: "Roda de capoeira aberta", tipo: "danca",
     descricao: "Roda na quadra com grupos convidados de outros bairros. Venha assistir ou entrar na roda." },
   { data: "2026-12-19", inicio: "15:00", nome: "Sarau de fim de ano", tipo: "leitura",
-    descricao: "Poesia, música e cenas curtas das turmas das oficinas, com microfone aberto para a comunidade." },
+    descricao: "As turmas das oficinas apresentam poesia, música e cenas curtas. O microfone também fica aberto para a comunidade." },
   { data: "2026-12-20", inicio: "11:00", nome: "Cantata de Natal", tipo: "musica",
     descricao: "Apresentação do coral comunitário no pátio da escola." }
 ];
@@ -244,15 +499,20 @@ const EVENTOS = [
    LÓGICA — não precisa mexer abaixo daqui.
    Para testar outra data: abra o site com ?agora=2026-12-19T10:00 no endereço.
    ========================================================================= */
+document.documentElement.classList.add("js");
+
+const DIAS = ["sabado", "domingo"];
 const NOME_DIA = { sabado: "Sábado", domingo: "Domingo" };
+const DIA_CURTO = { sabado: "Sáb.", domingo: "Dom." };
 const MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 const MESES_CURTOS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 const SEMANA = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 
 const agora = lerAgora();
 const hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+const minutoAgora = agora.getHours() * 60 + agora.getMinutes();
 const fds = fimDeSemana(hoje);
-const estado = { dia: hoje.getDay() === 0 ? "domingo" : "sabado", tipo: "todas" };
+const estado = { tipo: "todas", busca: "" };
 
 function lerAgora() {
   const p = new URLSearchParams(location.search).get("agora");
@@ -276,21 +536,40 @@ function minutos(h) { const [a, b] = h.split(":").map(Number); return a * 60 + b
 function hora(h) { const [a, b] = h.split(":"); return `${Number(a)}h${b === "00" ? "" : b}`; }
 function dataLonga(d) { return `${d.getDate()} de ${MESES[d.getMonth()]}`; }
 function plural(n, um, varios) { return `${n} ${n === 1 ? um : varios}`; }
-
-function linkZap(msg) {
-  const num = String(CONFIG.whatsapp || "").replace(/\D/g, "");
-  return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+function listaTexto(itens) { return itens.length < 2 ? itens.join("") : `${itens.slice(0, -1).join(", ")} e ${itens[itens.length - 1]}`; }
+function normalizar(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); }
+function soDigitos(s) { return String(s || "").replace(/\D/g, ""); }
+function maiuscula(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function foneBonito(dig) {
+  let d = soDigitos(dig);
+  if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+  if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return dig;
 }
+
+function linkZap(msg) { return `https://wa.me/${soDigitos(CONFIG.whatsapp)}?text=${encodeURIComponent(msg)}`; }
+function linkMapa() { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.endereco)}`; }
+const ESCOLA = String(CONFIG.escola || "").trim();
+const TEM_ZAP = soDigitos(CONFIG.whatsapp).length >= 10;
+const TEM_END = Boolean(String(CONFIG.endereco || "").trim());
+const DA_AGENDA = ESCOLA ? `Agenda Cultural da ${ESCOLA}` : "Agenda Cultural";
+function ondeTexto() { return TEM_END ? `${CONFIG.endereco}${CONFIG.cep ? ", CEP " + CONFIG.cep : ""}` : `Escola estadual${CONFIG.cidade ? " em " + CONFIG.cidade : ""}`; }
 function semOficina(dia) { return CONFIG.datasSemOficina.find(x => x.data === iso(fds[dia])); }
 function oficinasDo(dia) {
   if (semOficina(dia)) return [];
   return OFICINAS.filter(o => o.dia === dia).sort((a, b) => minutos(a.inicio) - minutos(b.inicio));
 }
-function acontecendoAgora(o) {
-  if (iso(fds[estado.dia]) !== iso(hoje)) return false;
-  const m = agora.getHours() * 60 + agora.getMinutes();
-  return minutos(o.inicio) <= m && m < minutos(o.fim);
+function combinaBusca(o) {
+  if (!estado.busca) return true;
+  return normalizar([o.nome, o.descricao, o.local, o.idade].join(" ")).includes(normalizar(estado.busca));
 }
+function filtradas(dia, tipo = estado.tipo) {
+  const lista = oficinasDo(dia).filter(combinaBusca);
+  return tipo === "todas" ? lista : lista.filter(o => o.tipo === tipo);
+}
+function eHoje(dia) { return iso(fds[dia]) === iso(hoje); }
+function acontecendoAgora(o) { return eHoje(o.dia) && minutos(o.inicio) <= minutoAgora && minutoAgora < minutos(o.fim); }
 
 function el(tag, attrs = {}, ...filhos) {
   const n = document.createElement(tag);
@@ -304,158 +583,310 @@ function el(tag, attrs = {}, ...filhos) {
 }
 function marcaTipo(tipo) {
   const t = TIPOS[tipo];
-  return el("span", { class: "tag" }, el("span", { class: "cor", style: `--c:${t.cor}`, "aria-hidden": "true" }), t.nome);
+  return el("span", { class: "tipo" }, el("span", { class: "cor", style: `--c:${t.cor}`, "aria-hidden": "true" }), t.nome);
+}
+function linkSeta(texto, href, extra = {}) {
+  return el("a", { class: "seta", href, ...extra }, texto);
 }
 
-/* ---------- Sábado e domingo ---------- */
-const botoesDia = {};
-function montarDias() {
-  const box = document.getElementById("dias");
-  for (const dia of ["sabado", "domingo"]) {
-    const b = el("button", { type: "button", class: "dia" });
-    b.addEventListener("click", () => { estado.dia = dia; atualizar(); });
-    botoesDia[dia] = b;
-    box.append(b);
+/* ---------- Contatos ---------- */
+function contatos() {
+  const lista = [];
+  if (TEM_ZAP) lista.push({ rotulo: "WhatsApp", texto: foneBonito(CONFIG.whatsapp),
+    href: linkZap(`Olá! Vim pela ${DA_AGENDA} e tenho uma dúvida.`), externo: true });
+  if (CONFIG.telefone) lista.push({ rotulo: "Telefone", texto: CONFIG.telefone, href: `tel:+55${soDigitos(CONFIG.telefone)}` });
+  if (CONFIG.email) lista.push({ rotulo: "E-mail", texto: CONFIG.email, href: `mailto:${CONFIG.email}` });
+  if (CONFIG.instagram) {
+    const u = CONFIG.instagram.replace(/^@/, "");
+    lista.push({ rotulo: "Instagram", texto: `@${u}`, href: `https://www.instagram.com/${encodeURIComponent(u)}/`, externo: true });
   }
+  return lista;
 }
-function atualizarDias() {
-  for (const dia of ["sabado", "domingo"]) {
-    const d = fds[dia], bloqueio = semOficina(dia), rel = relativo(d);
-    const b = botoesDia[dia];
-    b.setAttribute("aria-pressed", String(estado.dia === dia));
-    b.replaceChildren(
-      el("span", { class: "dia-nome", text: NOME_DIA[dia] }),
-      el("span", { class: "dia-data" }, dataLonga(d), rel ? el("span", { class: "selo", text: rel }) : null),
-      el("span", { class: "dia-qtd", text: bloqueio ? "Sem oficinas" : plural(oficinasDo(dia).length, "oficina", "oficinas") })
-    );
+function linkContato(c, classe) {
+  const a = el("a", { class: classe, href: c.href }, c.texto);
+  if (c.externo) { a.target = "_blank"; a.rel = "noopener"; }
+  return a;
+}
+function montarContatos() {
+  const lista = contatos();
+  const box = document.getElementById("contatos");
+  if (lista.length) {
+    box.replaceChildren(...lista.map(c => el("li", {}, el("span", { class: "rotulo", text: c.rotulo }), linkContato(c, "lk-fixo"))));
+  } else {
+    box.replaceWith(el("p", { text: "Para tirar dúvidas, procure a equipe do Programa Escola da Família na escola, aos sábados e domingos." }));
   }
+  const onde = TEM_END ? el("a", { class: "lk", href: linkMapa(), target: "_blank", rel: "noopener" }, ondeTexto()) : ondeTexto();
+  document.getElementById("rodape-rotulo-end").textContent = TEM_END ? "Endereço" : "Onde";
+  document.getElementById("rodape-endereco").replaceChildren(
+    el("li", {}, onde), el("li", { text: CONFIG.horario }),
+    ...lista.map(c => el("li", {}, linkContato(c, "lk"))));
 }
 
-/* ---------- Tipos de oficina ---------- */
+/* ---------- Topo: o que tem agora ou no próximo dia ---------- */
+function montarPainel() {
+  const painel = document.getElementById("painel");
+  const semana = hoje.getDay();
+  let dia = semana === 0 ? "domingo" : "sabado";
+  let data = fds[dia];
+  let lista = oficinasDo(dia);
+  if (eHoje(dia)) lista = lista.filter(o => minutos(o.fim) > minutoAgora);
+  if (eHoje(dia) && !lista.length && !semOficina(dia)) {
+    if (dia === "sabado") { dia = "domingo"; data = fds.domingo; lista = oficinasDo("domingo"); }
+    else { dia = "sabado"; data = somarDias(hoje, 6); lista = OFICINAS.filter(o => o.dia === "sabado").sort((a, b) => minutos(a.inicio) - minutos(b.inicio)); }
+  }
+  const rel = relativo(data);
+  const titulo = rel === "Hoje" ? `Hoje, ${NOME_DIA[dia].toLowerCase()}`
+    : rel === "Amanhã" ? `Amanhã, ${NOME_DIA[dia].toLowerCase()}`
+    : `Neste ${NOME_DIA[dia].toLowerCase()}`;
+  const partes = [el("p", { class: "painel-titulo", text: titulo }), el("p", { class: "painel-sub", text: dataLonga(data) })];
+  const bloqueio = data === fds[dia] ? semOficina(dia) : null;
+  if (bloqueio) {
+    partes.push(el("p", { style: "margin-top:20px", text: `${bloqueio.motivo || "Sem oficinas neste dia"}.` }));
+  } else {
+    const mostrar = lista.slice(0, 5);
+    partes.push(el("ul", {}, ...mostrar.map(o => el("li", {},
+      el("span", { class: "h num", text: hora(o.inicio) }),
+      el("span", {},
+        acontecendoAgora(o) ? el("span", { class: "agora", text: "Acontecendo agora" }) : null,
+        el("span", { class: "o", text: o.nome }),
+        el("span", { class: "l", text: `${o.local} · ${o.idade}` }))))));
+    if (lista.length > mostrar.length) partes.push(el("p", { class: "muted", style: "margin-top:12px", text: `e mais ${plural(lista.length - mostrar.length, "oficina", "oficinas")}` }));
+  }
+  partes.push(linkSeta("Programação do fim de semana", "#programacao"));
+  painel.replaceChildren(...partes);
+}
+
+/* ---------- Textos que dependem dos dados ---------- */
+function montarTextos() {
+  const tiposUsados = Object.keys(TIPOS).filter(k => OFICINAS.some(o => o.tipo === k)).map(k => TIPOS[k].nome.toLowerCase());
+  const h1 = document.getElementById("t-inicio");
+  if (ESCOLA) h1.replaceChildren("Oficinas culturais ", el("span", { class: "h1-escola", text: `na ${ESCOLA}` }));
+  else h1.textContent = "Oficinas culturais de fim de semana";
+  document.getElementById("hero-sub").textContent =
+    `${maiuscula(listaTexto(tiposUsados))}, de graça e abertas a toda a comunidade. ${CONFIG.horario}.`;
+  document.getElementById("programacao-datas").textContent =
+    `Sábado ${fds.sabado.getDate()} e domingo ${fds.domingo.getDate()} de ${MESES[fds.domingo.getMonth()]}`;
+  document.getElementById("espacos-linha").textContent = `Tudo acontece dentro da ${ESCOLA || "escola"}`;
+  const comoParticipar = TEM_ZAP
+    ? "Para participar, escolha a oficina na programação e toque em Quero participar: o WhatsApp da escola abre com a mensagem pronta."
+    : "Para participar, escolha a oficina na programação, chegue no horário e procure a equipe do programa.";
+  document.getElementById("sobre-participar").textContent =
+    `${comoParticipar} Não é preciso ser aluno da ${ESCOLA || "escola"} nem pagar nada.`;
+  document.getElementById("nota-participar").textContent = TEM_ZAP
+    ? "Quero participar abre o WhatsApp da escola com a mensagem pronta. A equipe do programa responde com os detalhes."
+    : "As oficinas são gratuitas. Para participar, chegue no horário e procure a equipe do programa.";
+  document.getElementById("rodape-texto").textContent =
+    `Oficinas culturais do Programa Escola da Família${ESCOLA ? " na " + ESCOLA : ""}, aos fins de semana${CONFIG.cidade ? ", em " + CONFIG.cidade : ""}.`;
+}
+
+/* ---------- Filtro por tipo e busca ---------- */
 const botoesTipo = {};
 function montarTipos() {
   const box = document.getElementById("tipos");
-  const opcoes = [["todas", "Todas", null], ...Object.entries(TIPOS).map(([k, t]) => [k, t.nome, t.cor])];
+  const opcoes = [["todas", "Todas", null], ...Object.entries(TIPOS).filter(([k]) => OFICINAS.some(o => o.tipo === k)).map(([k, t]) => [k, t.nome, t.cor])];
   for (const [chave, nome, cor] of opcoes) {
-    const b = el("button", { type: "button", class: "chip" },
+    const b = el("button", { type: "button", class: "filtro" },
       cor ? el("span", { class: "cor", style: `--c:${cor}`, "aria-hidden": "true" }) : null,
-      el("span", { text: nome }),
-      el("span", { class: "qtd" }));
+      el("span", { text: nome }), el("span", { class: "q" }));
     b.addEventListener("click", () => { estado.tipo = chave; atualizar(); });
     botoesTipo[chave] = b;
     box.append(b);
   }
 }
 function atualizarTipos() {
-  const lista = oficinasDo(estado.dia);
   for (const [chave, b] of Object.entries(botoesTipo)) {
-    const n = chave === "todas" ? lista.length : lista.filter(o => o.tipo === chave).length;
     b.setAttribute("aria-pressed", String(estado.tipo === chave));
-    b.querySelector(".qtd").textContent = n;
+    b.querySelector(".q").textContent = DIAS.reduce((n, d) => n + filtradas(d, chave).length, 0);
   }
 }
+function limparBusca() { estado.busca = ""; document.getElementById("busca").value = ""; }
 
-/* ---------- Grade de horários ---------- */
+/* ---------- Programação: sábado e domingo lado a lado ---------- */
+function linhaOficina(o) {
+  const msg = `Olá! Vi na ${DA_AGENDA} e quero participar da oficina "${o.nome}" (${NOME_DIA[o.dia].toLowerCase()}, ${hora(o.inicio)}). Como faço?`;
+  return el("li", { class: "of" },
+    el("div", {},
+      el("span", { class: "h num", text: hora(o.inicio) }),
+      el("span", { class: "f num", text: `até ${hora(o.fim)}` })),
+    el("div", {},
+      acontecendoAgora(o) ? el("span", { class: "agora", text: "Acontecendo agora" }) : null,
+      el("h4", { text: o.nome }),
+      el("p", { class: "meta" }, marcaTipo(o.tipo), el("span", { text: o.local }), el("span", { text: o.idade })),
+      el("p", { class: "desc", text: o.descricao }),
+      TEM_ZAP ? linkSeta("Quero participar", linkZap(msg), { target: "_blank", rel: "noopener", "aria-label": `Quero participar: ${o.nome}` }) : null));
+}
 function atualizarGrade() {
-  const grade = document.getElementById("grade");
-  const d = fds[estado.dia], nomeDia = NOME_DIA[estado.dia].toLowerCase();
-  const doDia = oficinasDo(estado.dia);
-  const lista = estado.tipo === "todas" ? doDia : doDia.filter(o => o.tipo === estado.tipo);
-  const contagem = document.getElementById("contagem");
-  grade.replaceChildren();
+  const box = document.getElementById("dias");
+  const total = DIAS.reduce((n, d) => n + oficinasDo(d).length, 0);
+  const vistas = DIAS.reduce((n, d) => n + filtradas(d).length, 0);
+  const filtro = [estado.tipo !== "todas" ? TIPOS[estado.tipo].nome.toLowerCase() : "", estado.busca ? `“${estado.busca}”` : ""].filter(Boolean).join(", ");
+  document.getElementById("contagem").textContent = filtro
+    ? `${plural(vistas, "oficina", "oficinas")} de ${total} para ${filtro}`
+    : `${plural(total, "oficina", "oficinas")} neste fim de semana`;
 
-  const bloqueio = semOficina(estado.dia);
-  if (bloqueio) {
-    contagem.textContent = `Sem oficinas no ${nomeDia}, ${dataLonga(d)}.`;
-    grade.append(el("div", { class: "vazio" }, el("p", { text: `${bloqueio.motivo || "Não haverá oficinas neste dia"}.` })));
-    return;
-  }
-  contagem.textContent = `${plural(lista.length, "oficina", "oficinas")} no ${nomeDia}, ${dataLonga(d)}`;
-
-  if (lista.length === 0) {
-    const outro = estado.dia === "sabado" ? "domingo" : "sabado";
-    const temNoOutro = oficinasDo(outro).some(o => o.tipo === estado.tipo);
-    const acoes = el("div", { class: "acoes" });
-    if (temNoOutro) {
-      const b = el("button", { type: "button", class: "btn btn-linha", text: `Ver ${TIPOS[estado.tipo].nome.toLowerCase()} no ${NOME_DIA[outro].toLowerCase()}` });
-      b.addEventListener("click", () => { estado.dia = outro; atualizar(); });
-      acoes.append(b);
+  box.replaceChildren(...DIAS.map(dia => {
+    const d = fds[dia], rel = relativo(d);
+    const coluna = el("div", { class: "dia" },
+      el("div", { class: "dia-cabeca" }, el("h3", { text: `${NOME_DIA[dia]}, ${dataLonga(d)}` }), rel ? el("span", { class: "rel", text: rel }) : null));
+    const bloqueio = semOficina(dia);
+    const lista = filtradas(dia);
+    if (bloqueio) {
+      coluna.append(el("p", { class: "vazio", text: `${bloqueio.motivo || "Sem oficinas neste dia"}.` }));
+    } else if (!lista.length) {
+      const acoes = el("div", { class: "acoes" });
+      if (estado.tipo !== "todas") {
+        const b = el("button", { type: "button", text: "Ver todos os tipos" });
+        b.addEventListener("click", () => { estado.tipo = "todas"; atualizar(); });
+        acoes.append(b);
+      }
+      if (estado.busca) {
+        const b = el("button", { type: "button", text: "Limpar a busca" });
+        b.addEventListener("click", () => { limparBusca(); atualizar(); });
+        acoes.append(b);
+      }
+      coluna.append(el("div", { class: "vazio" }, el("p", { text: `Nenhuma oficina ${filtro ? "com esse filtro " : ""}no ${NOME_DIA[dia].toLowerCase()}.` }), acoes));
+    } else {
+      coluna.append(el("ul", {}, ...lista.map(linhaOficina)));
     }
-    const todas = el("button", { type: "button", class: "btn btn-linha", text: `Ver todas as oficinas de ${nomeDia}` });
-    todas.addEventListener("click", () => { estado.tipo = "todas"; atualizar(); });
-    acoes.append(todas);
-    grade.append(el("div", { class: "vazio" },
-      el("p", { text: `Não há oficina de ${TIPOS[estado.tipo].nome.toLowerCase()} no ${nomeDia}.` }), acoes));
-    return;
-  }
-
-  const ul = el("ul", { class: "grade" });
-  for (const o of lista) {
-    const msg = `Olá! Vi na Agenda Cultural da ${CONFIG.escola} e quero participar da oficina "${o.nome}" (${nomeDia}, ${hora(o.inicio)}). Como faço?`;
-    ul.append(el("li", { class: "linha" },
-      el("div", { class: "hora" },
-        el("span", { class: "ini", text: hora(o.inicio) }),
-        el("span", { class: "fim", text: `até ${hora(o.fim)}` })),
-      el("div", { class: "conteudo" },
-        acontecendoAgora(o) ? el("span", { class: "agora", text: "Acontecendo agora" }) : null,
-        el("h3", { text: o.nome }),
-        marcaTipo(o.tipo),
-        el("p", { class: "onde", text: `${o.local}. ${o.idade}.` }),
-        el("p", { class: "desc", text: o.descricao }),
-        el("a", { class: "btn btn-zap", href: linkZap(msg), target: "_blank", rel: "noopener",
-                  "aria-label": `Quero participar: ${o.nome}`, text: "Quero participar" }))
-    ));
-  }
-  grade.append(ul);
+    return coluna;
+  }));
 }
 
 /* ---------- Eventos ---------- */
 function linhaEvento(ev) {
   const d = deIso(ev.data), rel = relativo(d);
   const quando = `${rel ? rel + ", " : ""}${SEMANA[d.getDay()]} às ${hora(ev.inicio)}`;
-  return el("li", { class: "linha" },
-    el("div", { class: "data-bloco" },
-      el("span", { class: "num", text: d.getDate() }),
-      el("span", { class: "mes", text: MESES_CURTOS[d.getMonth()] })),
-    el("div", { class: "conteudo" },
-      el("h3", { text: ev.nome }),
-      el("p", { class: "quando", text: quando.charAt(0).toUpperCase() + quando.slice(1) }),
-      marcaTipo(ev.tipo),
+  return el("li", { class: "ev" },
+    el("div", {},
+      el("span", { class: "d", text: d.getDate() }),
+      el("span", { class: "m", text: `${MESES_CURTOS[d.getMonth()]} · ${SEMANA[d.getDay()].slice(0, 3)}` })),
+    el("div", {},
+      el("p", { class: "nome", text: ev.nome }),
+      el("p", { class: "quando" }, maiuscula(quando), el("span", { class: "muted", text: ` · ${TIPOS[ev.tipo].nome}` })),
       el("p", { class: "desc", text: ev.descricao })));
 }
 function montarEventos() {
-  const box = document.getElementById("eventos");
+  const box = document.getElementById("lista-eventos");
   const hojeIso = iso(hoje);
   const proximos = EVENTOS.filter(e => e.data >= hojeIso).sort((a, b) => a.data.localeCompare(b.data));
   const passados = EVENTOS.filter(e => e.data < hojeIso).sort((a, b) => b.data.localeCompare(a.data));
-  if (proximos.length) box.append(el("ul", { class: "grade" }, ...proximos.map(linhaEvento)));
-  else box.append(el("p", { class: "vazio", text: "Nenhum evento marcado por enquanto. As oficinas de fim de semana continuam normalmente." }));
+  if (proximos.length) box.append(el("ul", { class: "eventos" }, ...proximos.map(linhaEvento)));
+  else box.append(el("p", { class: "muted", text: "Nenhum evento marcado por enquanto. As oficinas de fim de semana continuam normalmente." }));
   if (passados.length) {
     box.append(el("details", { class: "passados" },
       el("summary", { text: `Já aconteceu (${passados.length})` }),
-      el("ul", { class: "grade" }, ...passados.map(linhaEvento))));
+      el("ul", { class: "eventos" }, ...passados.map(linhaEvento))));
+  }
+}
+
+/* ---------- Espaços ---------- */
+function montarEspacos() {
+  const porLocal = new Map();
+  for (const o of OFICINAS) {
+    if (!porLocal.has(o.local)) porLocal.set(o.local, []);
+    porLocal.get(o.local).push(o);
+  }
+  const ordemDia = { sabado: 0, domingo: 1 };
+  const locais = [...porLocal.keys()].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  document.getElementById("lista-espacos").replaceChildren(...locais.map(local => {
+    const lista = porLocal.get(local).sort((a, b) => ordemDia[a.dia] - ordemDia[b.dia] || minutos(a.inicio) - minutos(b.inicio));
+    return el("li", { class: "espaco" },
+      el("p", { class: "nome", text: local }),
+      el("ul", {}, ...lista.map(o => el("li", {},
+        el("span", { class: "q", text: `${DIA_CURTO[o.dia]} ${hora(o.inicio)}` }),
+        el("span", { text: o.nome })))));
+  }));
+}
+
+/* ---------- Versão para imprimir ---------- */
+function montarImpressao() {
+  const partes = [
+    el("h1", { text: ESCOLA ? `Oficinas culturais na ${ESCOLA}` : "Oficinas culturais do Programa Escola da Família" }),
+    el("p", { text: `Fim de semana de ${dataLonga(fds.sabado)} e ${dataLonga(fds.domingo)} de ${fds.domingo.getFullYear()}. ${CONFIG.horario}. Gratuito e aberto à comunidade.` })
+  ];
+  for (const dia of DIAS) {
+    partes.push(el("h2", { text: `${NOME_DIA[dia]}, ${dataLonga(fds[dia])}` }));
+    const bloqueio = semOficina(dia);
+    if (bloqueio) { partes.push(el("p", { text: `${bloqueio.motivo || "Sem oficinas"}.` })); continue; }
+    partes.push(el("table", {},
+      el("thead", {}, el("tr", {}, ...["Horário", "Oficina", "Tipo", "Local", "Público"].map(t => el("th", { text: t })))),
+      el("tbody", {}, ...oficinasDo(dia).map(o => el("tr", {},
+        el("td", { text: `${hora(o.inicio)} às ${hora(o.fim)}` }),
+        el("td", { text: o.nome }),
+        el("td", { text: TIPOS[o.tipo].nome }),
+        el("td", { text: o.local }),
+        el("td", { text: o.idade }))))));
+  }
+  const fale = contatos().map(c => `${c.rotulo}: ${c.texto}`).join(" · ");
+  partes.push(el("p", { text: `${TEM_END ? "Endereço: " : ""}${ondeTexto()}.${fale ? " " + fale + "." : ""}` }));
+  if (location.protocol.startsWith("http")) partes.push(el("p", { text: `Programação atualizada: ${location.origin}${location.pathname}` }));
+  document.getElementById("impressao").replaceChildren(...partes);
+}
+
+/* ---------- Menu, busca, impressão e barra do celular ---------- */
+function montarInteracoes() {
+  const botao = document.getElementById("menu-botao");
+  const menu = document.getElementById("menu");
+  const abrir = aberto => {
+    if (aberto) menu.style.setProperty("--menu-top", `${Math.max(0, document.querySelector(".nav").getBoundingClientRect().bottom)}px`);
+    botao.setAttribute("aria-expanded", String(aberto));
+    botao.textContent = aberto ? "Fechar" : "Menu";
+    menu.classList.toggle("aberto", aberto);
+  };
+  botao.addEventListener("click", () => abrir(botao.getAttribute("aria-expanded") !== "true"));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) abrir(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && botao.getAttribute("aria-expanded") === "true") { abrir(false); botao.focus(); } });
+
+  const campo = document.getElementById("busca");
+  campo.addEventListener("input", () => { estado.busca = campo.value.trim(); atualizar(); });
+  document.getElementById("imprimir").addEventListener("click", e => { e.preventDefault(); window.print(); });
+
+  const barra = document.getElementById("barra-cel");
+  const acaoTopo = document.getElementById("hero-acao");
+  if (!barra) return;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([v]) => barra.classList.toggle("visivel", !v.isIntersecting && v.boundingClientRect.top < 0))
+      .observe(acaoTopo);
+  } else {
+    barra.classList.add("visivel");
   }
 }
 
 /* ---------- Início ---------- */
-function atualizar() { atualizarDias(); atualizarTipos(); atualizarGrade(); }
+function atualizar() { atualizarTipos(); atualizarGrade(); }
 
 function iniciar() {
   document.getElementById("demo").hidden = !CONFIG.demo;
-  document.getElementById("programa").textContent = `Programa Escola da Família na ${CONFIG.escola}`;
-  document.title = `Agenda Cultural – ${CONFIG.escola}`;
-  document.getElementById("sub").textContent = `Abertas à comunidade e gratuitas. ${CONFIG.horario}.`;
-  document.getElementById("endereco").textContent = CONFIG.endereco;
-  document.getElementById("horario").textContent = `${CONFIG.horario}.`;
-  document.getElementById("mapa").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.endereco)}`;
-  document.getElementById("zap-geral").href = linkZap(`Olá! Vim pela Agenda Cultural da ${CONFIG.escola} e tenho uma dúvida.`);
-  const at = deIso(CONFIG.atualizadoEm);
-  document.getElementById("atualizado").textContent = `Agenda atualizada em ${dataLonga(at)} de ${at.getFullYear()}.`;
-  document.getElementById("credito").textContent =
-    `Site feito em parceria com a escola, como projeto de extensão do curso de Engenharia de Software, ${agora.getFullYear()}.`;
-  montarDias();
+  document.title = ESCOLA ? `Oficinas culturais · ${ESCOLA}` : "Oficinas culturais · Escola da Família";
+  if (ESCOLA) document.getElementById("marca-escola").textContent = `· ${ESCOLA}`;
+  else document.getElementById("marca-escola").remove();
+  if (TEM_ZAP) {
+    const zap = linkZap(`Olá! Vim pela ${DA_AGENDA} e tenho uma dúvida.`);
+    document.querySelectorAll("[data-zap]").forEach(a => { a.href = zap; });
+  } else {
+    document.querySelectorAll("[data-zap]").forEach(a => a.remove());
+    document.getElementById("barra-cel").remove();
+    document.body.classList.add("sem-barra");
+  }
+  if (TEM_END) {
+    document.getElementById("endereco-grande").textContent = CONFIG.endereco.replace(/,\s*[^,]*\/[A-Z]{2}$/, "");
+    document.getElementById("endereco-grande").href = linkMapa();
+  } else {
+    document.querySelector(".momento").remove();
+    document.getElementById("t-visita").textContent = "Quando e onde";
+    document.getElementById("nav-visita").textContent = "Quando e onde";
+    document.getElementById("rotulo-endereco").textContent = "Onde";
+  }
+  document.getElementById("endereco").textContent = ondeTexto();
+  document.getElementById("horario").textContent = CONFIG.horario;
+  montarTextos();
+  montarPainel();
+  montarContatos();
   montarTipos();
   montarEventos();
+  montarEspacos();
+  montarImpressao();
+  montarInteracoes();
   atualizar();
 }
 iniciar();
